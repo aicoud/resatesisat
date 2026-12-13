@@ -1,7 +1,7 @@
 import snapshot from '../data/snapshot.json';
 
 export const SITE_URL = 'https://www.resatesisat.com';
-export const BRAND = 'Re-Sa Tesisat';
+export const BRAND = 'Resa Tesisat';
 export const S = snapshot.siteInfo;
 export { snapshot };
 

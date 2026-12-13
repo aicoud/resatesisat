@@ -1,6 +1,6 @@
-# Re-Sa Tesisat
+# Resa Tesisat
 
-İstanbul Avrupa Yakası'nda çalışan Re-Sa Tesisat'ın web sitesi.
+İstanbul Avrupa Yakası'nda çalışan Resa Tesisat'ın web sitesi.
 Astro ile yazıldı, Wix Headless üzerinde sunucu taraflı çalışıyor, içeriğini Wix CMS'ten alıyor.
 
 - **Canlı site:** https://www.resatesisat.com
@@ -73,7 +73,7 @@ Wix'e yayınlamanın iki yolu var. İkincisi bugün kullanılan ve çalıştığ
 
 Teorik olarak en kısa yol ama bu projede denenmedi.
 
-> **Dikkat:** `npm create @wix/new@latest -- headless link` komutunu bu projede **çalıştırma.** O komut mevcut siteye bağlanmaz, yeni bir Wix işletmesi ve yeni bir site açar. Elinde ikinci bir Re-Sa sitesi kalır.
+> **Dikkat:** `npm create @wix/new@latest -- headless link` komutunu bu projede **çalıştırma.** O komut mevcut siteye bağlanmaz, yeni bir Wix işletmesi ve yeni bir site açar. Elinde ikinci bir Resa sitesi kalır.
 
 Denenebilecek yol: proje köküne elle bir `wix.config.json` koyup içine yukarıdaki `siteId` ve `appId` değerlerini yazmak, sonra `npx @wix/cli@latest login` ve `wix release` denemek. Tutarsa yayınlama tek komuta iner. Tutmazsa Yol 2 zaten çalışıyor.
 

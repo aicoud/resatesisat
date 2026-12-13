@@ -155,13 +155,13 @@ const BookOpen = (props) => (
 
 // ============================================================================
 // ============================================================================
-// RE-SA ÖZEL LOGO BİLEŞENİ (MİNİMAL GEOMETRİK SVG)
+// RESA ÖZEL LOGO BİLEŞENİ (MİNİMAL GEOMETRİK SVG)
 // ============================================================================
 
 const ReSaLogo = ({ className = 'h-11' }) => (
   <img
     src="/assets/logo.png"
-    alt="Re-Sa Tesisat, İstanbul Avrupa Yakası sıhhi tesisat ve seramik"
+    alt="Resa Tesisat, İstanbul Avrupa Yakası sıhhi tesisat ve seramik"
     width="320"
     height="97"
     className={`${className} w-auto select-none`}
@@ -474,7 +474,7 @@ const HomePage = ({ onNavigate }) => {
             src={SITE_INFO.heroImage}
             priority
             sizes="100vw"
-            alt="Re-Sa Tesisat İstanbul Avrupa Yakası Sıhhi Tesisat ve Seramik İşçiliği"
+            alt="Resa Tesisat İstanbul Avrupa Yakası Sıhhi Tesisat ve Seramik İşçiliği"
             className="w-full h-full object-cover hero-zoom opacity-70"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-neutral-950/30" />
@@ -492,7 +492,7 @@ const HomePage = ({ onNavigate }) => {
             </h1>
 
             <p className="text-base sm:text-lg lg:text-xl text-neutral-200/95 leading-relaxed max-w-2xl font-normal">
-              Re-Sa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına mobil servis
+              Resa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına mobil servis
               araçlarımızla geliyoruz; tamir sırasında kırılan fayans olursa onu da kendimiz
               kapatıyoruz.
             </p>
@@ -528,7 +528,7 @@ const HomePage = ({ onNavigate }) => {
             {/* Sağ: WhatsApp Fotoğraf Gönder */}
             <a
               href={buildWhatsAppLink(
-                'Merhaba Re-Sa Tesisat, evdeki arızanın fotoğrafını gönderip bilgi almak istiyorum.'
+                'Merhaba Resa Tesisat, evdeki arızanın fotoğrafını gönderip bilgi almak istiyorum.'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -748,7 +748,7 @@ const HomePage = ({ onNavigate }) => {
                     </button>
                     <a
                       href={buildWhatsAppLink(
-                        `Merhaba Re-Sa Tesisat, "${previewService.title}" için bilgi almak istiyorum.`
+                        `Merhaba Resa Tesisat, "${previewService.title}" için bilgi almak istiyorum.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -1625,7 +1625,7 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
                 </a>
                 <a
                   href={buildWhatsAppLink(
-                    `Merhaba Re-Sa Tesisat, "${service.title}" için bilgi almak istiyorum.`
+                    `Merhaba Resa Tesisat, "${service.title}" için bilgi almak istiyorum.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1787,7 +1787,7 @@ const AboutPage = ({ onNavigate }) => (
             İstanbul Avrupa Yakası genelinde temiz, net ve sözünde duran tesisat hizmeti
           </h1>
           <p className="text-neutral-600 text-base leading-relaxed">
-            Re-Sa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına su kaçağı tespiti,
+            Resa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına su kaçağı tespiti,
             petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, kombi ve petek
             montajı gibi tüm tesisat işleri için mobil servis araçlarımızla hizmet veriyoruz.
           </p>
@@ -1801,7 +1801,7 @@ const AboutPage = ({ onNavigate }) => (
           <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-neutral-100">
             <SafeImage
               src={SITE_INFO.aboutImage}
-              alt="Re-Sa Tesisat çalışma alanı"
+              alt="Resa Tesisat çalışma alanı"
               className="w-full h-full object-cover"
             />
           </div>
@@ -2076,7 +2076,7 @@ const BlogPage = ({ onNavigate }) => {
         {/* Başlık */}
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C83228] mb-2">
-            Re-Sa Tesisat Blog
+            Resa Tesisat Blog
           </p>
           <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
             Tesisat arızaları için pratik bilgiler ve rehberler
@@ -2430,7 +2430,7 @@ const BlogDetailPage = ({ slug, onNavigate }) => {
                 </a>
                 <a
                   href={buildWhatsAppLink(
-                    `Merhaba Re-Sa Tesisat, "${post.title}" yazınızı okudum; benzer bir sorun için bilgi almak istiyorum.`
+                    `Merhaba Resa Tesisat, "${post.title}" yazınızı okudum; benzer bir sorun için bilgi almak istiyorum.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -2545,26 +2545,26 @@ export default function App({ initialPath }) {
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const titles = {
-      '/': 'Re-Sa Tesisat | İstanbul Avrupa Yakası Su Tesisatçısı, Kameralı Kaçak Tespiti ve Petek Temizliği',
-      '/hizmetler': 'Hizmetler | Re-Sa Tesisat Avrupa Yakası',
-      '/bolgeler': 'Hizmet Bölgeleri (Avrupa Yakası) | Re-Sa Tesisat',
-      '/blog': 'Blog & Pratik Tesisat Rehberleri | Re-Sa Tesisat',
-      '/hakkimizda': 'Hakkımızda | Re-Sa Tesisat',
-      '/iletisim': 'İletişim | Re-Sa Tesisat'
+      '/': 'Resa Tesisat | İstanbul Avrupa Yakası Su Tesisatçısı, Kameralı Kaçak Tespiti ve Petek Temizliği',
+      '/hizmetler': 'Hizmetler | Resa Tesisat Avrupa Yakası',
+      '/bolgeler': 'Hizmet Bölgeleri (Avrupa Yakası) | Resa Tesisat',
+      '/blog': 'Blog & Pratik Tesisat Rehberleri | Resa Tesisat',
+      '/hakkimizda': 'Hakkımızda | Resa Tesisat',
+      '/iletisim': 'İletişim | Resa Tesisat'
     };
 
     if (currentPath.startsWith('/hizmet/')) {
       const slug = currentPath.replace('/hizmet/', '');
       const found = SERVICES.find((s) => s.slug === slug);
       document.title = found
-        ? `${found.title} | Re-Sa Tesisat Avrupa Yakası`
-        : 'Hizmet Detayı | Re-Sa Tesisat';
+        ? `${found.title} | Resa Tesisat Avrupa Yakası`
+        : 'Hizmet Detayı | Resa Tesisat';
     } else if (currentPath.startsWith('/blog/')) {
       const slug = currentPath.replace('/blog/', '');
       const found = BLOG_POSTS.find((p) => p.slug === slug);
       document.title = found
-        ? `${found.title} | Re-Sa Tesisat Blog`
-        : 'Blog | Re-Sa Tesisat';
+        ? `${found.title} | Resa Tesisat Blog`
+        : 'Blog | Resa Tesisat';
     } else {
       document.title = titles[currentPath] || titles['/'];
     }
@@ -2615,12 +2615,12 @@ export default function App({ initialPath }) {
       {/* MİNİMAL YAPIŞKAN HEADER */}
       <header className="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-neutral-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Re-Sa Özel Logo */}
+          {/* Resa Özel Logo */}
           <button
             type="button"
             onClick={() => navigate('/')}
             className="text-left cursor-pointer focus:outline-none"
-            aria-label="Re-Sa Tesisat Anasayfa"
+            aria-label="Resa Tesisat Anasayfa"
           >
             <ReSaLogo />
           </button>
