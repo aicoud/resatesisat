@@ -162,8 +162,8 @@ const ReSaLogo = ({ className = 'h-11' }) => (
   <img
     src="/assets/logo.png"
     alt="Re-Sa Tesisat, İstanbul Avrupa Yakası sıhhi tesisat ve seramik"
-    width="640"
-    height="194"
+    width="320"
+    height="97"
     className={`${className} w-auto select-none`}
   />
 );
@@ -209,18 +209,43 @@ const Reveal = ({ children, delay = 0, className = '' }) => {
   );
 };
 
-const SafeImage = ({ src, alt, className = '' }) => {
+const WIX_MEDIA = /^(https:\/\/static\.wixstatic\.com\/media\/)([^/]+~mv2\.(?:jpg|jpeg|png))$/;
+const IMG_WIDTHS = [480, 800, 1200, 1600];
+const wixSized = (src, w) => {
+  const m = WIX_MEDIA.exec(src || '');
+  if (!m) return null;
+  return `${m[1]}${m[2]}/v1/fit/w_${w},h_${w},q_75,enc_auto/${m[2]}`;
+};
+
+const SafeImage = ({ src, alt, className = '', priority = false, sizes = '(min-width: 1024px) 420px, 100vw' }) => {
   const [imgSrc, setImgSrc] = useState(src);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     setImgSrc(src);
+    setFailed(false);
   }, [src]);
+
+  const useSrcSet = !failed && WIX_MEDIA.test(imgSrc || '');
+  const srcSet = useSrcSet
+    ? IMG_WIDTHS.map((w) => `${wixSized(imgSrc, w)} ${w}w`).join(', ')
+    : undefined;
+  const finalSrc = useSrcSet ? wixSized(imgSrc, 800) : imgSrc;
 
   return (
     <img
-      src={imgSrc}
+      src={finalSrc}
+      srcSet={srcSet}
+      sizes={useSrcSet ? sizes : undefined}
       alt={alt}
-      loading="lazy"
-      onError={() => setImgSrc(SITE_INFO.fallbackImage)}
+      width={useSrcSet ? 1200 : undefined}
+      height={useSrcSet ? 800 : undefined}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding={priority ? 'sync' : 'async'}
+      onError={() => {
+        if (!failed && useSrcSet) setFailed(true);
+        else setImgSrc(SITE_INFO.fallbackImage);
+      }}
       className={className}
     />
   );
@@ -228,7 +253,7 @@ const SafeImage = ({ src, alt, className = '' }) => {
 
 const Breadcrumb = ({ items, onNavigate }) => (
   <nav aria-label="Breadcrumb" className="border-b border-neutral-200/80 bg-white">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center gap-2 text-xs text-neutral-600">
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
         return (
@@ -318,7 +343,7 @@ const ServiceCard = ({ service, index, onNavigate }) => (
       {/* İçerik */}
       <div className="p-6 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between text-xs text-neutral-500 mb-2.5">
+          <div className="flex items-center justify-between text-xs text-neutral-600 mb-2.5">
             <span className="font-medium text-neutral-800">{service.categoryLabel}</span>
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
@@ -447,6 +472,8 @@ const HomePage = ({ onNavigate }) => {
         <div className="absolute inset-0">
           <SafeImage
             src={SITE_INFO.heroImage}
+            priority
+            sizes="100vw"
             alt="Re-Sa Tesisat İstanbul Avrupa Yakası Sıhhi Tesisat ve Seramik İşçiliği"
             className="w-full h-full object-cover hero-zoom opacity-70"
           />
@@ -487,7 +514,7 @@ const HomePage = ({ onNavigate }) => {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <span className="block text-xs text-red-100 font-medium">
+                  <span className="block text-xs text-white font-medium">
                     Acil bir durum varsa direkt arayın
                   </span>
                   <span className="block font-heading font-bold text-xl sm:text-2xl tracking-tight mt-0.5">
@@ -495,7 +522,7 @@ const HomePage = ({ onNavigate }) => {
                   </span>
                 </div>
               </div>
-              <ArrowRight className="w-5 h-5 text-red-100 group-hover:translate-x-1 transition-transform shrink-0" />
+              <ArrowRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform shrink-0" />
             </a>
 
             {/* Sağ: WhatsApp Fotoğraf Gönder */}
@@ -608,7 +635,7 @@ const HomePage = ({ onNavigate }) => {
                       <div className="flex items-center gap-4 sm:gap-5 min-w-0">
                         <span
                           className={`font-heading text-xs sm:text-sm font-bold w-6 shrink-0 transition-colors ${
-                            isSelected ? 'text-[#C83228]' : 'text-neutral-400'
+                            isSelected ? 'text-[#C83228]' : 'text-neutral-600'
                           }`}
                         >
                           {String(index + 1).padStart(2, '0')}
@@ -628,14 +655,14 @@ const HomePage = ({ onNavigate }) => {
                               {service.tag}
                             </span>
                           </div>
-                          <p className="text-sm text-neutral-500 mt-1 line-clamp-1">
+                          <p className="text-sm text-neutral-600 mt-1 line-clamp-1">
                             {service.shortDesc}
                           </p>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="hidden sm:inline-flex items-center gap-1 text-xs text-neutral-400">
+                        <span className="hidden sm:inline-flex items-center gap-1 text-xs text-neutral-600">
                           <Clock className="w-3.5 h-3.5" />
                           {service.duration}
                         </span>
@@ -643,7 +670,7 @@ const HomePage = ({ onNavigate }) => {
                           className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
                             isSelected
                               ? 'bg-[#C83228] text-white translate-x-0.5'
-                              : 'bg-neutral-100 text-neutral-500 group-hover:bg-neutral-900 group-hover:text-white'
+                              : 'bg-neutral-100 text-neutral-600 group-hover:bg-neutral-900 group-hover:text-white'
                           }`}
                         >
                           <ArrowUpRight className="w-4 h-4" />
@@ -1022,7 +1049,7 @@ const HomePage = ({ onNavigate }) => {
                   Avrupa Yakası genelinden yorumlar
                 </h2>
               </div>
-              <span className="text-sm font-medium text-neutral-500">
+              <span className="text-sm font-medium text-neutral-600">
                 Toplam {reviewsList.length} müşteri değerlendirmesi
               </span>
             </div>
@@ -1034,10 +1061,10 @@ const HomePage = ({ onNavigate }) => {
                 <article className="bg-white rounded-2xl p-7 border border-neutral-200/90 h-full flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="inline-block text-xs font-semibold text-neutral-500">
+                      <span className="inline-block text-xs font-semibold text-neutral-600">
                         {rev.job}
                       </span>
-                      <div className="flex items-center gap-0.5 text-amber-500" aria-label={`${rev.rating} yıldız`}>
+                      <div role="img" className="flex items-center gap-0.5 text-amber-500" aria-label={`${rev.rating} yıldız`}>
                         {Array.from({ length: rev.rating || 5 }).map((_, starIdx) => (
                           <Star key={starIdx} className="w-3.5 h-3.5 fill-current" />
                         ))}
@@ -1047,7 +1074,7 @@ const HomePage = ({ onNavigate }) => {
                       &ldquo;{rev.text}&rdquo;
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500">
+                  <div className="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-600">
                     <span className="font-semibold text-neutral-900">{rev.name}</span>
                     <span>{rev.place}</span>
                   </div>
@@ -1089,10 +1116,11 @@ const HomePage = ({ onNavigate }) => {
                   <form onSubmit={handleReviewSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
+                        <label htmlFor="rv-name" className="block text-xs font-semibold text-neutral-700 mb-1.5">
                           Adınız Soyadınız
                         </label>
                         <input
+ id="rv-name"
                           type="text"
                           required
                           value={reviewForm.name}
@@ -1105,10 +1133,11 @@ const HomePage = ({ onNavigate }) => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
+                        <label htmlFor="rv-place" className="block text-xs font-semibold text-neutral-700 mb-1.5">
                           İlçe
                         </label>
                         <select
+ id="rv-place"
                           value={reviewForm.place}
                           onChange={(e) =>
                             setReviewForm({ ...reviewForm, place: e.target.value })
@@ -1124,10 +1153,11 @@ const HomePage = ({ onNavigate }) => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
+                        <label htmlFor="rv-job" className="block text-xs font-semibold text-neutral-700 mb-1.5">
                           Aldığınız Hizmet
                         </label>
                         <select
+ id="rv-job"
                           value={reviewForm.job}
                           onChange={(e) =>
                             setReviewForm({ ...reviewForm, job: e.target.value })
@@ -1144,10 +1174,11 @@ const HomePage = ({ onNavigate }) => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
+                      <label htmlFor="rv-text" className="block text-xs font-semibold text-neutral-700 mb-1.5">
                         Yorumunuz
                       </label>
                       <textarea
+ id="rv-text"
                         rows={3}
                         required
                         value={reviewForm.text}
@@ -1278,7 +1309,7 @@ const HomePage = ({ onNavigate }) => {
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-3 text-xs text-neutral-500 mb-2.5">
+                      <div className="flex items-center gap-3 text-xs text-neutral-600 mb-2.5">
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5" />
                           {post.date}
@@ -1397,6 +1428,7 @@ const ServicesPage = ({ onNavigate }) => {
             <Search className="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Ara"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Örn: petek, kaçak, klozet, seramik..."
@@ -1490,7 +1522,7 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
           {/* Sol İçerik */}
           <div className="lg:col-span-8 space-y-10 animate-fade-in">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-neutral-500">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-neutral-600">
                 <span className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-800">
                   {service.categoryLabel}
                 </span>
@@ -1552,7 +1584,7 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
                   </div>
                 ))}
               </div>
-              <p className="text-xs sm:text-sm text-neutral-500">
+              <p className="text-xs sm:text-sm text-neutral-600">
                 <strong className="text-neutral-800">Kullandığımız ekipman:</strong>{' '}
                 {service.equipment}
               </p>
@@ -1618,7 +1650,7 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
 
             {/* Diğer Hizmetler */}
             <div className="space-y-3">
-              <h4 className="font-heading font-semibold text-sm text-neutral-500">
+              <h4 className="font-heading font-semibold text-sm text-neutral-600">
                 Diğer Hizmetler
               </h4>
               <div className="space-y-2">
@@ -1633,7 +1665,7 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
                       <div className="font-heading font-semibold text-sm text-neutral-900 group-hover:text-[#C83228]">
                         {item.title}
                       </div>
-                      <div className="text-xs text-neutral-500">{item.duration}</div>
+                      <div className="text-xs text-neutral-600">{item.duration}</div>
                     </div>
                     <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-[#C83228]" />
                   </button>
@@ -1686,7 +1718,7 @@ const AreasPage = ({ onNavigate }) => (
             >
               <div>
                 <h3 className="font-heading font-bold text-lg text-neutral-900">{area.name}</h3>
-                <p className="text-xs text-neutral-500 mt-1">{area.note}</p>
+                <p className="text-xs text-neutral-600 mt-1">{area.note}</p>
               </div>
               <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-neutral-200 text-neutral-700 shrink-0">
                 {area.time}
@@ -1860,7 +1892,7 @@ const ContactPage = ({ onNavigate }) => {
 
             <div className="space-y-5 pt-2">
               <div>
-                <span className="text-xs font-semibold text-neutral-400 uppercase">Telefon</span>
+                <span className="text-xs font-semibold text-neutral-600 uppercase">Telefon</span>
                 <a
                   href={SITE_INFO.phoneHref}
                   className="block font-heading font-bold text-2xl text-neutral-900 hover:text-[#C83228] transition-colors mt-1"
@@ -1870,7 +1902,7 @@ const ContactPage = ({ onNavigate }) => {
               </div>
 
               <div>
-                <span className="text-xs font-semibold text-neutral-400 uppercase">
+                <span className="text-xs font-semibold text-neutral-600 uppercase">
                   Servis Merkezi
                 </span>
                 <p className="text-neutral-800 text-base mt-1 leading-relaxed">
@@ -1888,7 +1920,7 @@ const ContactPage = ({ onNavigate }) => {
               </div>
 
               <div>
-                <span className="text-xs font-semibold text-neutral-400 uppercase">
+                <span className="text-xs font-semibold text-neutral-600 uppercase">
                   Çalışma Saatleri
                 </span>
                 <p className="text-neutral-800 text-base mt-1">{SITE_INFO.workingHours}</p>
@@ -1928,10 +1960,11 @@ const ContactPage = ({ onNavigate }) => {
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
+                      <label htmlFor="ct-name" className="block text-xs font-semibold text-neutral-700 mb-1.5">
                         Adınız Soyadınız
                       </label>
                       <input
+ id="ct-name"
                         type="text"
                         required
                         value={form.name}
@@ -1941,10 +1974,11 @@ const ContactPage = ({ onNavigate }) => {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
+                      <label htmlFor="ct-phone" className="block text-xs font-semibold text-neutral-700 mb-1.5">
                         Telefon Numaranız
                       </label>
                       <input
+ id="ct-phone"
                         type="tel"
                         required
                         value={form.phone}
@@ -1955,10 +1989,11 @@ const ContactPage = ({ onNavigate }) => {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
+                    <label htmlFor="ct-service" className="block text-xs font-semibold text-neutral-700 mb-1.5">
                       Hangi iş için?
                     </label>
                     <select
+ id="ct-service"
                       value={form.service}
                       onChange={(e) => setForm({ ...form, service: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-white border border-neutral-200 text-sm focus:border-neutral-900 outline-none"
@@ -1971,10 +2006,11 @@ const ContactPage = ({ onNavigate }) => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
+                    <label htmlFor="ct-note" className="block text-xs font-semibold text-neutral-700 mb-1.5">
                       Kısaca sorun nedir? (İsteğe bağlı)
                     </label>
                     <textarea
+ id="ct-note"
                       rows={3}
                       value={form.note}
                       onChange={(e) => setForm({ ...form, note: e.target.value })}
@@ -2057,6 +2093,7 @@ const BlogPage = ({ onNavigate }) => {
             <Search className="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Ara"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Yazılarda ara: kaçak, petek, kombi, fayans..."
@@ -2107,7 +2144,7 @@ const BlogPage = ({ onNavigate }) => {
               </div>
               <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-600">
                     <span className="font-semibold text-[#C83228]">
                       {featuredPost.categoryLabel}
                     </span>
@@ -2195,7 +2232,7 @@ const BlogPage = ({ onNavigate }) => {
 
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2.5 text-xs text-neutral-500 mb-2.5">
+                      <div className="flex items-center gap-2.5 text-xs text-neutral-600 mb-2.5">
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5" />
                           {post.date}
@@ -2270,7 +2307,7 @@ const BlogDetailPage = ({ slug, onNavigate }) => {
           {/* Sol Makale İçeriği */}
           <article className="lg:col-span-8 space-y-8 animate-fade-in">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-neutral-500">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-neutral-600">
                 <span className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-800 font-semibold">
                   {post.categoryLabel}
                 </span>
@@ -2407,7 +2444,7 @@ const BlogDetailPage = ({ slug, onNavigate }) => {
 
             {/* İlgili Hizmet Kartı */}
             <div className="p-5 rounded-2xl border border-neutral-200/90 bg-white space-y-3">
-              <span className="text-xs font-semibold text-neutral-500">İlgili Hizmetimiz</span>
+              <span className="text-xs font-semibold text-neutral-600">İlgili Hizmetimiz</span>
               <h4 className="font-heading font-bold text-lg text-neutral-900">
                 {relatedService.title}
               </h4>
@@ -2426,7 +2463,7 @@ const BlogDetailPage = ({ slug, onNavigate }) => {
 
             {/* Diğer Yazılar */}
             <div className="space-y-3">
-              <h4 className="font-heading font-semibold text-sm text-neutral-500">
+              <h4 className="font-heading font-semibold text-sm text-neutral-600">
                 Diğer Yazılar
               </h4>
               <div className="space-y-2.5">
@@ -2441,7 +2478,7 @@ const BlogDetailPage = ({ slug, onNavigate }) => {
                       <div className="font-heading font-semibold text-sm text-neutral-900 group-hover:text-[#C83228] line-clamp-2">
                         {item.title}
                       </div>
-                      <div className="text-xs text-neutral-500 mt-1">{item.readTime}</div>
+                      <div className="text-xs text-neutral-600 mt-1">{item.readTime}</div>
                     </div>
                     <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-[#C83228] shrink-0" />
                   </button>
