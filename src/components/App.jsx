@@ -2747,21 +2747,21 @@ export default function App({ initialPath }) {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-            <span>&copy; 2026 {SITE_INFO.brandFullName} · İstanbul Avrupa Yakası</span>
-            <span>Su, doğalgaz, ısıtma tesisatı ve seramik işleri</span>
+          <div className="pt-6 pb-14 md:pb-0 grid grid-cols-1 sm:grid-cols-3 items-center gap-3 text-center text-xs text-neutral-600">
+            <span className="sm:text-left">&copy; 2026 {SITE_INFO.brandFullName} · İstanbul Avrupa Yakası</span>
+            <p>
+              Powered by{' '}
+              <a
+                href="https://woxide.com"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-[#C83228] hover:underline underline-offset-2"
+              >
+                Woxide
+              </a>
+            </p>
+            <span className="sm:text-right">Su, doğalgaz, ısıtma tesisatı ve seramik işleri</span>
           </div>
-          <p className="pt-5 pb-14 md:pb-0 text-center text-xs text-neutral-600">
-            Powered by{' '}
-            <a
-              href="https://woxide.com"
-              target="_blank"
-              rel="noopener"
-              className="font-semibold text-[#C83228] hover:underline underline-offset-2"
-            >
-              Woxide
-            </a>
-          </p>
         </div>
       </footer>
 
