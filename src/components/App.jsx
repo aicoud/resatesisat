@@ -2712,7 +2712,7 @@ export default function App({ initialPath }) {
               </p>
             </div>
 
-            <div>
+            <div className="md:w-[7.5rem] md:mx-auto">
               <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">Sayfalar</h3>
               <ul className="space-y-2.5 text-sm">
                 {navLinks.map((link) => (
@@ -2732,7 +2732,7 @@ export default function App({ initialPath }) {
               </ul>
             </div>
 
-            <div className="space-y-2.5 text-sm">
+            <div className="space-y-2.5 text-sm md:justify-self-end md:max-w-xs">
               <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">İletişim</h3>
               <p className="leading-relaxed">{SITE_INFO.addressFull}</p>
               <p>
@@ -2749,7 +2749,7 @@ export default function App({ initialPath }) {
 
           <div className="pt-6 pb-14 md:pb-0 grid grid-cols-1 md:grid-cols-3 md:gap-x-10 items-center gap-3 text-center md:text-left text-xs text-neutral-600">
             <span>&copy; 2026 {SITE_INFO.brandFullName} · İstanbul Avrupa Yakası</span>
-            <p>
+            <p className="md:w-[7.5rem] md:mx-auto">
               Powered by{' '}
               <a
                 href="https://woxide.com"
