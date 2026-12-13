@@ -2751,6 +2751,17 @@ export default function App({ initialPath }) {
             <span>&copy; 2026 {SITE_INFO.brandFullName} · İstanbul Avrupa Yakası</span>
             <span>Su, doğalgaz, ısıtma tesisatı ve seramik işleri</span>
           </div>
+          <p className="pt-5 pb-14 md:pb-0 text-center text-xs text-neutral-600">
+            Powered by{' '}
+            <a
+              href="https://woxide.com"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-[#C83228] hover:underline underline-offset-2"
+            >
+              Woxide
+            </a>
+          </p>
         </div>
       </footer>
 
