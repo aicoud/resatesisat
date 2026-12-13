@@ -2703,8 +2703,8 @@ export default function App({ initialPath }) {
       {/* SADE FOOTER */}
       <footer className="bg-white border-t border-neutral-200 text-neutral-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-neutral-200 items-start">
-            <div className="md:col-span-5 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-neutral-200 items-start">
+            <div className="space-y-4">
               <ReSaLogo className="h-12" />
               <p className="text-sm leading-relaxed max-w-sm">
                 İstanbul Avrupa Yakası’nın 25 ilçesinde su, doğalgaz, kalorifer tesisatı ve seramik
@@ -2712,7 +2712,7 @@ export default function App({ initialPath }) {
               </p>
             </div>
 
-            <div className="md:col-span-3">
+            <div>
               <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">Sayfalar</h3>
               <ul className="space-y-2.5 text-sm">
                 {navLinks.map((link) => (
@@ -2732,7 +2732,7 @@ export default function App({ initialPath }) {
               </ul>
             </div>
 
-            <div className="md:col-span-4 space-y-2.5 text-sm">
+            <div className="space-y-2.5 text-sm">
               <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">İletişim</h3>
               <p className="leading-relaxed">{SITE_INFO.addressFull}</p>
               <p>
@@ -2747,8 +2747,8 @@ export default function App({ initialPath }) {
             </div>
           </div>
 
-          <div className="pt-6 pb-14 md:pb-0 grid grid-cols-1 sm:grid-cols-3 items-center gap-3 text-center text-xs text-neutral-600">
-            <span className="sm:text-left">&copy; 2026 {SITE_INFO.brandFullName} · İstanbul Avrupa Yakası</span>
+          <div className="pt-6 pb-14 md:pb-0 grid grid-cols-1 md:grid-cols-3 md:gap-x-10 items-center gap-3 text-center md:text-left text-xs text-neutral-600">
+            <span>&copy; 2026 {SITE_INFO.brandFullName} · İstanbul Avrupa Yakası</span>
             <p>
               Powered by{' '}
               <a
@@ -2760,7 +2760,7 @@ export default function App({ initialPath }) {
                 Woxide
               </a>
             </p>
-            <span className="sm:text-right">Su, doğalgaz, ısıtma tesisatı ve seramik işleri</span>
+            <span className="md:text-right">Su, doğalgaz, ısıtma tesisatı ve seramik işleri</span>
           </div>
         </div>
       </footer>
