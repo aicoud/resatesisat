@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { BRAND, S } from '../lib/seo.js';
+export const prerender = false;
+---
+<Base
+  path="/"
+  title={`${BRAND} | İstanbul Avrupa Yakası Su Tesisatçısı, Kameralı Kaçak Tespiti ve Petek Temizliği`}
+  description="Re-Sa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına 7/24 kameralı su kaçağı tespiti, petek temizliği, doğalgaz kaçağı onarımı ve seramik tamiri hizmeti veriyoruz."
+  image={S.heroImage}
+/>

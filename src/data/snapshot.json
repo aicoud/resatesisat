@@ -1,0 +1,785 @@
+{
+  "siteInfo": {
+    "brandName": "Re-Sa",
+    "brandFullName": "Re-Sa Tesisat",
+    "brandTag": "Avrupa Yakası • 7/24",
+    "phoneDisplay": "0533 344 67 04",
+    "phoneHref": "tel:+905333446704",
+    "whatsappUrl": "https://wa.me/905333446704",
+    "addressShort": "Battalgazi Mah. Doğa Sok. No:1 Dükkan 1, Esenyurt",
+    "addressFull": "Battalgazi Mahallesi, Doğa Sokak No:1 Dükkan 1, Esenyurt / İstanbul",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Battalgazi+Mahallesi+Do%C4%9Fa+Sokak+No+1+Esenyurt+%C4%B0stanbul",
+    "workingHours": "Haftanın 7 günü, gece gündüz açığız",
+    "heroImage": "https://static.wixstatic.com/media/e82176_5a758d7ddf2f4c6f9110d1adbf024ab5~mv2.jpg",
+    "ceramicImage": "https://static.wixstatic.com/media/e82176_32deb65390a74c039edad1b4cb667dfe~mv2.jpg",
+    "aboutImage": "https://static.wixstatic.com/media/e82176_8f4cbf93aef242f99663bc99d9f879cf~mv2.jpg",
+    "fallbackImage": "https://static.wixstatic.com/media/e82176_5204021aff2a4deaa177f38e39fb3a00~mv2.jpg"
+  },
+  "quickIssues": [
+    {
+      "id": "su-kacagi",
+      "label": "Alt kata su akıyor",
+      "advice": "Önce daire girişindeki ana su vanasını kapatın. Kombi basıncı sürekli düşüyorsa kombiyi de kapatıp arayın, kamerayla gelip kırmadan bakalım.",
+      "time": "Ortalama 30 dk",
+      "slug": "kamerali-kacak-su-tespiti",
+      "waText": "Merhaba, evde su sızıntısı / kaçak var. Kameralı tespit için müsait misiniz?"
+    },
+    {
+      "id": "dogalgaz",
+      "label": "Gaz kokusu geliyor",
+      "advice": "Sayaç yanındaki gaz vanasını hemen kapatın, camları açın. Elektrik düğmesine veya çakmağa dokunmadan dışarıdan arayın.",
+      "time": "Öncelikli çıkış",
+      "slug": "dogalgaz-kacagi-tespiti-onarimi",
+      "waText": "Merhaba, evde doğalgaz kokusu var. Acil kontrol için gelebilir misiniz?"
+    },
+    {
+      "id": "klozet",
+      "label": "Klozet sürekli akıtıyor",
+      "advice": "Su boşa gitmesin diye klozet yanındaki ya da kapağın arkasındaki küçük vanayı kapatabilirsiniz. Fotoğraf atarsanız uygun parçayı yanımızda getiririz.",
+      "time": "30 - 45 dk",
+      "slug": "gomme-rezervuar-ic-takim-degisimi",
+      "waText": "Merhaba, klozet / gömme rezervuar sürekli su kaçırıyor. Fotoğraf atsam bakabilir misiniz?"
+    },
+    {
+      "id": "petek",
+      "label": "Peteklerin altı soğuk",
+      "advice": "Kombi basıncı 1.5 civarındaysa ve yine ısınmıyorsa içeride tortu birikmiştir. Makineyle banyodan bağlanıp evi kirletmeden yıkıyoruz.",
+      "time": "Aynı gün",
+      "slug": "petek-temizligi",
+      "waText": "Merhaba, petekler tam ısınmıyor. Petek temizliği için fiyat ve gün alabilir miyim?"
+    },
+    {
+      "id": "musluk",
+      "label": "Musluk kırıldı / damlatıyor",
+      "advice": "Lavabo altındaki vanayı kapatıp kırık ya da damlatan yerin fotoğrafını WhatsApp’tan gönderin. Gerekli parça ile direkt gelelim.",
+      "time": "30 - 40 dk",
+      "slug": "musluk-tamiri",
+      "waText": "Merhaba, musluk / batarya tamiri için fotoğraf göndermek istiyorum."
+    }
+  ],
+  "services": [
+    {
+      "slug": "kamerali-kacak-su-tespiti",
+      "title": "Kameralı Kaçak Su Tespiti",
+      "category": "su",
+      "categoryLabel": "Su & Kaçak",
+      "duration": "45 - 60 dk",
+      "tag": "Kırmadan tespit",
+      "image": "https://static.wixstatic.com/media/e82176_32deb65390a74c039edad1b4cb667dfe~mv2.jpg",
+      "shortDesc": "Termal kamera ve dinleme cihazıyla banyoyu, duvarı kırmadan kaçağın yerini buluyoruz. Sadece sorunlu boruyu onarıp kapatıyoruz.",
+      "whenToCall": [
+        "Alt komşunun tavanı sararmaya veya damlamaya başladıysa",
+        "Bütün musluklar kapalıyken su saati hâlâ dönüyorsa",
+        "Kombiye neredeyse her gün su basmak zorunda kalıyorsanız",
+        "Duvar diplerinde nem, boya kabarması ya da küf kokusu varsa"
+      ],
+      "steps": [
+        "Sıcak su, soğuk su ve gider hatlarını tek tek basınç testine alıyoruz.",
+        "Termal kamera ve akustik dinleme cihazıyla kaçağın tam yerini işaretliyoruz.",
+        "Sadece borunun olduğu ufak bir alanı açıp arızalı kısmı yeniliyoruz.",
+        "Açılan 1-2 fayansı da kendimiz kapatıp derzini çekiyoruz."
+      ],
+      "equipment": "Termal kamera, akustik dinleme cihazı ve pimaş kamerası",
+      "faqs": [
+        {
+          "q": "Tespit yaparken fayans kırılıyor mu?",
+          "a": "Hayır, tespit sırasında hiçbir yer kırılmaz. Kaçağı nokta olarak bulduktan sonra sadece boruyu tamir etmek için 1-2 fayanslık ufak bir yer açılır."
+        },
+        {
+          "q": "Tamirden sonra kırılan fayansı kim kapatıyor?",
+          "a": "Biz kapatıyoruz. Seramik işini de kendimiz yaptığımız için ayrıca fayansçı aramanıza gerek kalmıyor."
+        }
+      ],
+      "sortOrder": 1
+    },
+    {
+      "slug": "petek-temizligi",
+      "title": "Petek Temizliği",
+      "category": "isitma",
+      "categoryLabel": "Isıtma & Gaz",
+      "duration": "1 - 1.5 saat",
+      "tag": "Evi kirletmeden",
+      "image": "https://static.wixstatic.com/media/e82176_9bc5066bc6b54df288bc33afb5b1bc87~mv2.jpg",
+      "shortDesc": "Banyodan tek noktadan makine bağlayıp peteklerin içindeki çamur ve tortuyu yıkıyoruz. Kombi filtresini temizleyip havasını alıyoruz.",
+      "whenToCall": [
+        "Peteklerin üstü sıcak ama alt tarafı buz gibiyse",
+        "Kombiye en uzak odadaki petek bir türlü ısınmıyorsa",
+        "Fatura yüksek geldiği halde evin içi kırılmıyorsa",
+        "2 yılı geçtiği halde hiç petek yıkatmadıysanız"
+      ],
+      "steps": [
+        "Makineyi banyodaki havlupana veya tek bir peteğe bağlıyoruz.",
+        "Diğer vanaları kapatıp her peteği tek tek çift yönlü basınçlı suyla yıkıyoruz.",
+        "Kombi altındaki pislik tutucu filtreyi söküp temizliyoruz.",
+        "Tüm peteklerin havasını alıp ısı ayarını dengeliyoruz."
+      ],
+      "equipment": "Çift yönlü petek yıkama makinesi ve koruyucu tesisat ilacı",
+      "faqs": [
+        {
+          "q": "Petek yıkanırken evin içi kirlenir mi?",
+          "a": "Kirlenmez. Makine banyodan gider hattına kapalı hortumla bağlanır, odalara su veya kir sıçramaz."
+        },
+        {
+          "q": "Kaç yılda bir yaptırmak gerekir?",
+          "a": "Genelde 2 yılda bir yaptırmak hem ısınmayı rahatlatır hem de kombinin pompasını yormaz."
+        }
+      ],
+      "sortOrder": 2
+    },
+    {
+      "slug": "dogalgaz-kacagi-tespiti-onarimi",
+      "title": "Doğalgaz Kaçağı Tespiti",
+      "category": "isitma",
+      "categoryLabel": "Isıtma & Gaz",
+      "duration": "30 - 60 dk",
+      "tag": "Acil müdahale",
+      "image": "https://static.wixstatic.com/media/e82176_3ea6ed8eff0a41db83f63e5946cdf3fe~mv2.jpg",
+      "shortDesc": "Ocak arkası, kombi bağlantısı ve daire içi doğalgaz hattındaki kaçakları dijital gaz dedektörüyle bulup güvenli şekilde onarıyoruz.",
+      "whenToCall": [
+        "Mutfakta, kombi dolabında ya da sayaç yanında gaz kokusu alıyorsanız",
+        "Kontrol sonrası kaçak nedeniyle gazınız kesildiyse",
+        "Ocak veya kombi fleks hortumu eskimiş, kıvrılmış ya da yıpranmışsa",
+        "Doğalgaz vanaları tam kapanmıyor veya gevşek duruyorsa"
+      ],
+      "steps": [
+        "Ana vanayı ve ortamı kontrol ederek güvenli şekilde taramaya başlıyoruz.",
+        "Dijital gaz dedektörü ve basınç saatiyle tüm ek yerlerini geziyoruz.",
+        "Kaçak yapan vana, fleks hortum veya dişli bağlantıyı yeniliyoruz.",
+        "Test cihazıyla hattın tamamen sızdırmaz olduğundan emin olup teslim ediyoruz."
+      ],
+      "equipment": "Dijital gaz dedektörü, manometre ve TSE onaylı çelik fleks",
+      "faqs": [
+        {
+          "q": "Gaz kokusu aldığımda siz gelene kadar ne yapayım?",
+          "a": "Sayaç yanındaki ana vanayı kapatın, pencereleri açın ve elektrik düğmelerine dokunmadan güvenli yerden bizi veya 187’yi arayın."
+        },
+        {
+          "q": "Daire içi kaçak yüzünden gazım kesildi, tamirini yapıyor musunuz?",
+          "a": "Evet, sayaçtan sonraki daire içi tesisattaki kaçağı bulup onarıyor, basınç testini yapıp hazır hale getiriyoruz."
+        }
+      ],
+      "sortOrder": 3
+    },
+    {
+      "slug": "su-tesisatcisi",
+      "title": "Su Tesisatçısı",
+      "category": "su",
+      "categoryLabel": "Su & Kaçak",
+      "duration": "30 - 90 dk",
+      "tag": "7/24 servis",
+      "image": "https://static.wixstatic.com/media/e82176_b6b8ede825f54d45bad686877c632cf9~mv2.jpg",
+      "shortDesc": "Patlak boru tamiri, temiz ve pis su hattı onarımı, çamaşır-bulaşık makinesi bağlantısı ve ev içi her türlü su tesisatı işi.",
+      "whenToCall": [
+        "Duvar veya zemin içindeki boru aniden patladıysa",
+        "Lavabo, eviye ya da makine altlarından su sızıyorsa",
+        "Evde su basıncı birden düştüyse veya paslı su geliyorsa",
+        "Banyo ya da mutfak yenilerken boruların değişmesi gerekiyorsa"
+      ],
+      "steps": [
+        "Suyu kesip arızanın nereden kaynaklandığına yerinde bakıyoruz.",
+        "Başlamadan önce malzeme ve işçilik ne tutacaksa net şekilde söylüyoruz.",
+        "Kaliteli PPRC boru ve ek parçalarla sağlam şekilde tamir ediyoruz.",
+        "Suyu açıp basınç altında sızıntı kontrolü yaparak işi bitiriyoruz."
+      ],
+      "equipment": "PPRC kaynak makinesi, basınç test pompası ve temel yedek parçalar",
+      "faqs": [
+        {
+          "q": "Gece ya da pazar günü de geliyor musunuz?",
+          "a": "Evet. İstanbul Avrupa Yakası genelinde gece veya hafta sonu fark etmeden acil işlere çıkıyoruz."
+        },
+        {
+          "q": "Malzemeyi benim mi almam lazım?",
+          "a": "Gerek yok, araçta yaygın bütün boru, vana, conta ve fleksler var. Kendi aldığınız bir ürün varsa sadece montajını da yaparız."
+        }
+      ],
+      "sortOrder": 4
+    },
+    {
+      "slug": "klozet-degisimi-montaji",
+      "title": "Klozet Değişimi",
+      "category": "vitrifiye",
+      "categoryLabel": "Vitrifiye & Tamir",
+      "duration": "45 - 75 dk",
+      "tag": "Kokusuz montaj",
+      "image": "https://static.wixstatic.com/media/e82176_5204021aff2a4deaa177f38e39fb3a00~mv2.jpg",
+      "shortDesc": "Eski klozeti fayansa zarar vermeden söküyor, yeni klozeti gider contası ve taharet musluğuyla birlikte sağlamca monte ediyoruz.",
+      "whenToCall": [
+        "Klozette çatlak, kırık ya da tabanından su sızması varsa",
+        "Klozet oturunca sallanıyor ve banyoya koku yapıyorsa",
+        "Eski klozeti yenisiyle ya da asma klozetle değiştirmek istiyorsanız",
+        "Taharet musluğu veya arka gider bağlantısı su kaçırıyorsa"
+      ],
+      "steps": [
+        "Eski klozeti zemin seramiğini çizmeden söküp altını temizliyoruz.",
+        "Gider kada contasını ve taharet bağlantısını kontrol edip yeniliyoruz.",
+        "Yeni klozeti teraziyle düzleyip zemine sağlamca sabitliyoruz.",
+        "Suyu test edip taban çevresine kararmayan silikon çekiyoruz."
+      ],
+      "equipment": "Terazi, montaj vidası seti, gider contası ve antibakteriyel silikon",
+      "faqs": [
+        {
+          "q": "Klozeti kendim aldım, sadece montaja gelir misiniz?",
+          "a": "Tabii, hangi marka olursa olsun eskiyi söküp yenisini takıyoruz."
+        },
+        {
+          "q": "Klozetin altından koku geliyor, değiştirmek şart mı?",
+          "a": "Çoğu zaman gerekmiyor. Arka gider contası yenilenip taban düzgünce kapatılınca koku kesiliyor."
+        }
+      ],
+      "sortOrder": 5
+    },
+    {
+      "slug": "batarya-degisimi",
+      "title": "Batarya Değişimi",
+      "category": "vitrifiye",
+      "categoryLabel": "Vitrifiye & Tamir",
+      "duration": "25 - 45 dk",
+      "tag": "Hızlı montaj",
+      "image": "https://static.wixstatic.com/media/e82176_3c42d789c0ac41bcbd4f211b302ff63e~mv2.jpg",
+      "shortDesc": "Mutfak, lavabo ve duş bataryalarının sökülüp takılması, eksen ayarı, fleks hortum değişimi ve duş seti montajı.",
+      "whenToCall": [
+        "Bataryanın altından veya gövdesinden su sızıyorsa",
+        "Sıcak-soğuk ayarı bozulduysa ya da açma kolu kırıldıysa",
+        "Duş başlığına suyu çeviren düğme takılı kalıyorsa",
+        "Yeni aldığınız mutfak ya da banyo bataryasını taktıracaksanız"
+      ],
+      "steps": [
+        "Ara vanaları kapatıp oksitlenmiş eski batarya ve hortumları söküyoruz.",
+        "Duvar tipi bataryalarda eksen ayarını düzeltip contalarını yerleştiriyoruz.",
+        "Yeni bataryayı tezgaha veya duvara zarar vermeden sabitliyoruz.",
+        "Sıcak ve soğuk suyu tam açıp damlama kontrolü yapıyoruz."
+      ],
+      "equipment": "Lavabo altı batarya anahtarı, eksen aparatı ve conta takımı",
+      "faqs": [
+        {
+          "q": "Paslanıp kaynamış eski bataryayı lavaboyu kırmadan sökebilir misiniz?",
+          "a": "Evet, özel lavabo altı anahtarlarıyla mermer ya da seramiğe zarar vermeden söküyoruz."
+        },
+        {
+          "q": "Duş seti ve tepe duşu da takıyor musunuz?",
+          "a": "Evet, bataryayla birlikte sürgülü duş setini de monte ediyoruz."
+        }
+      ],
+      "sortOrder": 6
+    },
+    {
+      "slug": "petek-montaji",
+      "title": "Petek Montajı",
+      "category": "isitma",
+      "categoryLabel": "Isıtma & Gaz",
+      "duration": "45 - 90 dk",
+      "tag": "Terazili kurulum",
+      "image": "https://static.wixstatic.com/media/e82176_b2b669ac1aa0427b8809971b2408b1b6~mv2.jpg",
+      "shortDesc": "Yeni panel petek ve banyo havlupan montajı, petek yer değiştirme, termostatik vana takılması ve hava alma işleri.",
+      "whenToCall": [
+        "Oda büyük geliyorsa ve daha uzun bir petek takılacaksa",
+        "Eski petek paslanıp delindiyse ya da altından su damlatıyorsa",
+        "Banyoya havlupan taktırmak istiyorsanız",
+        "Tadilat yüzünden peteğin yerini başka duvara alacaksanız"
+      ],
+      "steps": [
+        "Peteğin duracağı yüksekliği ve terazisini duvarda işaretliyoruz.",
+        "Duvarın yapısına uygun sağlam dübellerle konsolları sabitliyoruz.",
+        "Giriş-çıkış vanalarını ve purjör bağlantılarını yapıyoruz.",
+        "Suyu doldurup havasını alıyor, her tarafının eşit ısındığına bakıyoruz."
+      ],
+      "equipment": "Lazer terazi, fayans delme ucu ve PPRC kaynak makinesi",
+      "faqs": [
+        {
+          "q": "Banyo fayansını çatlatmadan havlupan takabilir misiniz?",
+          "a": "Evet, fayans için ayrı elmas uç kullanıyoruz; seramiği çatlatmadan deliyoruz."
+        },
+        {
+          "q": "Termostatik vana da takıyor musunuz?",
+          "a": "Evet, isterseniz peteklere termostatik vana montajı da yapıyoruz."
+        }
+      ],
+      "sortOrder": 7
+    },
+    {
+      "slug": "kombi-montaji",
+      "title": "Kombi Montajı",
+      "category": "isitma",
+      "categoryLabel": "Isıtma & Gaz",
+      "duration": "1.5 - 2.5 saat",
+      "tag": "Düzgün tesisat",
+      "image": "https://static.wixstatic.com/media/e82176_44a26c74ed8b42569bee765dfff7ccfe~mv2.jpg",
+      "shortDesc": "Yeni kombi veya kombi değişimi montajı, pirinç alt bağlantı seti, filtre kurulumu, yoğuşma gideri ve sızdırmazlık kontrolü.",
+      "whenToCall": [
+        "Eski kombiyi çıkarıp yeni yoğuşmalı kombi taktıracaksanız",
+        "Yeni taşındığınız evde ilk defa kombi bağlanacaksa",
+        "Kombi altındaki plastik vanalar su kaçırıyorsa",
+        "Yoğuşma suyunun akacağı gider hattı bağlanacaksa"
+      ],
+      "steps": [
+        "Kombiyi ve baca eğimini düzgünce ayarlayıp duvara asıyoruz.",
+        "Pirinç alt bağlantı setini, pislik tutucu filtreyi ve yoğuşma giderini bağlıyoruz.",
+        "Su, kalorifer ve gaz fleksi bağlantılarını tamamlıyoruz.",
+        "Sızdırmazlık kontrolünü yapıp yetkili servisin ilk çalıştırmasına hazır bırakıyoruz."
+      ],
+      "equipment": "Pirinç alt set, filtre takımı, çelik gaz fleksi ve dedektör",
+      "faqs": [
+        {
+          "q": "İlk çalıştırmayı siz mi yapıyorsunuz?",
+          "a": "Garantinin başlaması için sıfır kombiyi markanın kendi servisi açar. Biz kombiyi servisin istediği kurallara birebir uygun şekilde kurup hazır ediyoruz."
+        },
+        {
+          "q": "Eski kombiyi söküp yenisini aynı gün takar mısınız?",
+          "a": "Evet, genelde 2 saat içinde söküm ve yeni montajı bitiriyoruz."
+        }
+      ],
+      "sortOrder": 8
+    },
+    {
+      "slug": "musluk-tamiri",
+      "title": "Musluk Tamiri",
+      "category": "vitrifiye",
+      "categoryLabel": "Vitrifiye & Tamir",
+      "duration": "20 - 40 dk",
+      "tag": "Kırık diş çıkarma",
+      "image": "https://static.wixstatic.com/media/e82176_474c6cf00cc047b8b14b29ef2bb3a9b8~mv2.jpg",
+      "shortDesc": "Damlatan, zor dönen veya duvar içinde kırılıp kalan muslukların tamiri; conta, kartuş değişimi ve çamaşır makinesi musluğu yenileme.",
+      "whenToCall": [
+        "Mutfak, banyo veya balkon musluğu kapalıyken bile damlatıyorsa",
+        "Musluk kolu boşa dönüyor ya da çok zor açılıyorsa",
+        "Musluğu çevirirken duvar içindeki diş kırılıp içeride kaldıysa",
+        "Çamaşır veya bulaşık makinesi musluğu su sızdırıyorsa"
+      ],
+      "steps": [
+        "Sorunun contadan mı, kartuş ya da gövdeden mi olduğuna bakıyoruz.",
+        "Gerekli iç parçayı değiştiriyoruz; içeride kırık diş varsa fayansı kırmadan kılavuzla çıkarıyoruz.",
+        "Suyu açıp damlama ve açma-kapama kontrolü yapıyoruz."
+      ],
+      "equipment": "Kırık diş çıkarma kılavuzu, kartuş ve conta setleri",
+      "faqs": [
+        {
+          "q": "Duvar içinde kırılan musluk parçasını fayansı kırmadan çıkarabilir misiniz?",
+          "a": "Evet, ters dişli kılavuzla duvar içi dirseğe ve fayansa zarar vermeden çıkarıp yeni musluğu takıyoruz."
+        },
+        {
+          "q": "Damlatan her musluğun değişmesi gerekir mi?",
+          "a": "Hayır, gövdede çatlak yoksa çoğu zaman sadece iç kartuşu veya contayı değiştirmek yeterli oluyor."
+        }
+      ],
+      "sortOrder": 9
+    },
+    {
+      "slug": "gomme-rezervuar-ic-takim-degisimi",
+      "title": "Gömme Rezervuar İç Takım",
+      "category": "su",
+      "categoryLabel": "Su & Kaçak",
+      "duration": "30 - 50 dk",
+      "tag": "Duvarı kırmadan",
+      "image": "https://static.wixstatic.com/media/e82176_9bc5066bc6b54df288bc33afb5b1bc87~mv2.jpg",
+      "shortDesc": "Geberit, Vitra, Kale, Serel, Grohe ve diğer tüm gömme rezervuarların su kaçıran şamandıra ve boşaltma iç takımlarını değiştiriyoruz.",
+      "whenToCall": [
+        "Klozetin içine durmadan ince ince su akıyorsa",
+        "Rezervuar dolduğu halde suyu kesmiyor ve sürekli ses yapıyorsa",
+        "Basma düğmesi takılı kalıyor ya da suyu boşaltmıyorsa",
+        "Su faturanız normalden çok fazla gelmeye başladıysa"
+      ],
+      "steps": [
+        "Sadece ön basma kapağını söküp içerideki mekanizmaya ulaşıyoruz; duvar kesinlikle kırılmaz.",
+        "Bozulan şamandıra, boşaltma grubu ve sertleşmiş contaları çıkarıyoruz.",
+        "Markaya birebir uyan yeni iç takımı takıp su seviyesini ayarlıyoruz.",
+        "Az/çok basma düğmelerini ve sızdırmazlığı test edip kapatıyoruz."
+      ],
+      "equipment": "Markaya uygun orijinal uyumlu iç takım, şamandıra ve contalar",
+      "faqs": [
+        {
+          "q": "Gömme rezervuar tamirinde duvar kırılıyor mu?",
+          "a": "Kesinlikle kırılmaz. Tüm iç parçalar ön basma kapağının arkasından değiştirilir."
+        },
+        {
+          "q": "Hangi markalara bakıyorsunuz?",
+          "a": "Geberit, Vitra, Kale, Serel, Grohe, Creavit, Visam ve Siamp dahil piyasadaki tüm markalara bakıyoruz."
+        }
+      ],
+      "sortOrder": 10
+    },
+    {
+      "slug": "seramik-fayans-onarim-doseme",
+      "title": "Seramik ve Fayans İşleri",
+      "category": "seramik",
+      "categoryLabel": "Seramik",
+      "duration": "İşe göre",
+      "tag": "Tesisat sonrası tamir",
+      "image": "https://static.wixstatic.com/media/e82176_5a758d7ddf2f4c6f9110d1adbf024ab5~mv2.jpg",
+      "shortDesc": "Boru tamirinden sonra kırılan 1-2 fayansın kapatılması, banyo ve mutfak seramik döşeme, dökülen derzlerin yenilenmesi.",
+      "whenToCall": [
+        "Su kaçağı veya boru tamiri sonrası açıkta kalan kırık fayanslar varsa",
+        "Duşakabin içinde derzler dökülüp alt kata su sızdırıyorsa",
+        "Kabaran, çatlayan ya da yerinden oynayan fayanslar varsa",
+        "Banyo ya da mutfak tezgah arası seramiği yenileyecekseniz"
+      ],
+      "steps": [
+        "Tamiri biten alanı temizleyip alt sıvasını ve yalıtımını hazırlıyoruz.",
+        "Yeni seramikleri mevcut çizgilere denk gelecek şekilde esnek yapıştırıcıyla döşüyoruz.",
+        "Suya dayanıklı silikonlu derz dolgusunu çekip köşeleri kapatıyoruz.",
+        "Yüzeyi silip temiz şekilde teslim ediyoruz."
+      ],
+      "equipment": "Seramik kesme makinesi, terazi, esnek yapıştırıcı ve silikonlu derz",
+      "faqs": [
+        {
+          "q": "Sadece 1-2 kırık fayans için de geliyor musunuz?",
+          "a": "Evet. Özellikle su kaçağı tamirinden sonra açık kalan küçük yerleri kapatmak için ayrı usta bulmak zor oluyor, biz o işleri de yapıyoruz."
+        },
+        {
+          "q": "Duşakabin içi derz yenileme yapıyor musunuz?",
+          "a": "Evet, eski dökülen derzleri kazıyıp suya dayanıklı yeni derz çekiyoruz."
+        }
+      ],
+      "sortOrder": 11
+    }
+  ],
+  "areas": {
+    "hubAndNear": [
+      {
+        "name": "Esenyurt",
+        "time": "20 - 30 dk",
+        "note": "Merkez dükkanımız (Battalgazi)"
+      },
+      {
+        "name": "Beylikdüzü",
+        "time": "25 - 35 dk",
+        "note": "Hızlı çıkış"
+      },
+      {
+        "name": "Avcılar",
+        "time": "25 - 35 dk",
+        "note": "Hızlı çıkış"
+      },
+      {
+        "name": "Başakşehir",
+        "time": "30 - 40 dk",
+        "note": "Bahçeşehir & Merkez"
+      },
+      {
+        "name": "Küçükçekmece",
+        "time": "30 - 40 dk",
+        "note": "Hızlı çıkış"
+      },
+      {
+        "name": "Büyükçekmece",
+        "time": "30 - 45 dk",
+        "note": "Aynı gün / Acil"
+      }
+    ],
+    "allEuropeanDistricts": [
+      "Arnavutköy",
+      "Avcılar",
+      "Bağcılar",
+      "Bahçelievler",
+      "Bakırköy",
+      "Başakşehir",
+      "Bayrampaşa",
+      "Beşiktaş",
+      "Beylikdüzü",
+      "Beyoğlu",
+      "Büyükçekmece",
+      "Çatalca",
+      "Esenler",
+      "Esenyurt",
+      "Eyüpsultan",
+      "Fatih",
+      "Gaziosmanpaşa",
+      "Güngören",
+      "Kağıthane",
+      "Küçükçekmece",
+      "Sarıyer",
+      "Silivri",
+      "Sultangazi",
+      "Şişli",
+      "Zeytinburnu"
+    ],
+    "regions": [
+      {
+        "title": "Batı Hattı",
+        "time": "20 - 45 dk",
+        "districts": "Esenyurt, Beylikdüzü, Avcılar, Büyükçekmece, Çatalca, Silivri"
+      },
+      {
+        "title": "Merkez & E-5 / TEM Hattı",
+        "time": "35 - 50 dk",
+        "districts": "Küçükçekmece, Başakşehir, Bağcılar, Bahçelievler, Bakırköy, Güngören, Esenler, Zeytinburnu, Bayrampaşa"
+      },
+      {
+        "title": "Kuzey & Boğaz Hattı",
+        "time": "Aynı gün / Randevulu",
+        "districts": "Fatih, Beyoğlu, Şişli, Beşiktaş, Kağıthane, Eyüpsultan, Gaziosmanpaşa, Sultangazi, Sarıyer, Arnavutköy"
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "name": "Murat K.",
+      "place": "Avcılar",
+      "job": "Kameralı Kaçak Su Tespiti",
+      "rating": 5,
+      "text": "Alt komşunun tavanından su damlıyordu, banyo komple kırılacak diye çok korktuk. Kamerayla tek bir fayansın altını buldular. Boruyu yapıp fayansı da kendileri kapattılar, ekstra fayansçı aramaktan kurtulduk."
+    },
+    {
+      "name": "Selin A.",
+      "place": "Bakırköy",
+      "job": "Petek Temizliği",
+      "rating": 5,
+      "text": "Salon peteklerinin altı hiç ısınmıyordu. Aynı gün geldiler, banyodan makineyi bağlayıp evi hiç batırmadan yıkadılar. Şimdi kombiyi daha kısık yakıyoruz, ev daha çabuk ısınıyor."
+    },
+    {
+      "name": "Hakan D.",
+      "place": "Bahçelievler",
+      "job": "Gömme Rezervuar İç Takım",
+      "rating": 5,
+      "text": "Klozetin içine durmadan su akıyordu. WhatsApp’tan fotoğraf attım, parçayı yanlarında getirip 20 dakikada değiştirdiler. Telefonda ne konuştuksa o parayı aldılar."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Su kaçağını bulurken evi kırıyor musunuz?",
+      "a": "Hayır, tespit aşamasında hiçbir yer kırılmaz. Termal kamera ve dinleme cihazıyla kaçağın tam yerini buluyoruz. Sadece boruyu onarmak için 1-2 fayanslık ufak bir yer açılır."
+    },
+    {
+      "q": "Tamir sırasında kırılan fayansı da siz mi kapatıyorsunuz?",
+      "a": "Evet. Seramik ve fayans işini de kendimiz yapıyoruz. Boru tamiri bitince açık kalan yeri aynı gün kapatıp derzini çekiyoruz, ayrıca fayansçı aramanıza gerek kalmıyor."
+    },
+    {
+      "q": "İstanbul Avrupa Yakası’nın hangi ilçelerine geliyorsunuz?",
+      "a": "Avrupa Yakası’ndaki tüm 25 ilçeye (Bakırköy, Bahçelievler, Avcılar, Beylikdüzü, Başakşehir, Esenyurt, Küçükçekmece, Fatih, Şişli, Beşiktaş, Sarıyer ve diğer tüm ilçeler) mobil servis araçlarımızla hizmet veriyoruz."
+    },
+    {
+      "q": "Fiyatı nasıl belirliyorsunuz?",
+      "a": "Arızaya yerinde bakıp ya da WhatsApp’tan attığınız fotoğrafa göre malzeme ve işçilik ne tutacaksa baştan söylüyoruz. Siz onaylamadan işe başlamıyoruz, iş bitince farklı bir rakam çıkmıyor."
+    },
+    {
+      "q": "Gece veya hafta sonu acil arızalarda geliyor musunuz?",
+      "a": "Evet, haftanın 7 günü gece gündüz acil tesisat arızalarına (boru patlağı, su sızıntısı, doğalgaz kaçağı vb.) mobil ekiplerimizle müdahale ediyoruz."
+    }
+  ],
+  "blogPosts": [
+    {
+      "slug": "alt-kata-su-akiyorsa-ilk-5-dakikada-ne-yapmalisiniz",
+      "title": "Alt Kata Su Akıyorsa İlk 5 Dakikada Ne Yapmalısınız?",
+      "category": "kacak",
+      "categoryLabel": "Su & Kaçak",
+      "date": "8 Aralık 2026",
+      "readTime": "4 dk okuma",
+      "image": "https://static.wixstatic.com/media/e82176_32deb65390a74c039edad1b4cb667dfe~mv2.jpg",
+      "excerpt": "Alt komşunun tavanından su damlamaya başladığında panik yapmadan kaçağın temiz sudan mı, giderden mi yoksa kalorifer hattından mı geldiğini anlamanın pratik yolları.",
+      "summaryBox": "Önce daire girişindeki ana su vanasını kapatın. Vana kapalıyken damlama duruyorsa sorun temiz su hattındadır; sadece banyo veya makine kullanıldığında artıyorsa pimaş giderinde ya da derzlerde kaçak vardır.",
+      "relatedServiceSlug": "kamerali-kacak-su-tespiti",
+      "tags": [
+        "Su Kaçağı",
+        "Kameralı Tespit",
+        "Acil Durum"
+      ],
+      "sections": [
+        {
+          "heading": "1. Önce ana su vanasını kapatıp sayacı izleyin",
+          "paragraphs": [
+            "Alt komşudan haber geldiğinde yapılacak ilk iş, evdeki bütün muslukların kapalı olduğundan emin olup su sayacına bakmaktır. Musluklar kapalıyken sayaçtaki küçük yıldız hâlâ dönüyorsa temiz su tesisatında kaçak var demektir.",
+            "Böyle bir durumda hasarın büyümemesi için sayaç yanındaki ana vanayı hemen kapatın. Bu adım, usta gelene kadar alt katın tavanının daha fazla kabarmasını önler."
+          ]
+        },
+        {
+          "heading": "2. Kaçağın kaynağını basitçe ayırt edin",
+          "paragraphs": [
+            "Her su sızıntısı boru patlağı anlamına gelmez. Bazen duşakabin kenarındaki dökülen derzler veya klozet arkasındaki yıpranmış bir conta bile alt kata su indirebilir."
+          ],
+          "bullets": [
+            "Damlama gece gündüz hiç durmadan devam ediyorsa: Genellikle temiz su (sıcak veya soğuk) borusunda kaçak vardır.",
+            "Sadece duş alırken, çamaşır makinesi çalışırken veya sifona basınca artıyorsa: Pimaş gider hattında ya da derzlerde sorun vardır.",
+            "Kombi basıncı da her gün düşüyorsa: Kalorifer tesisatında sızıntı olma ihtimali yüksektir."
+          ]
+        },
+        {
+          "heading": "3. Kırmadan tespit neden önemli?",
+          "paragraphs": [
+            "Eskiden olduğu gibi tahminle banyo kırmak hem ciddi masraf çıkarır hem de evi günlerce şantiyeye çevirir. Termal kamera ve akustik dinleme cihazıyla kaçağın tam noktası bulunduğunda sadece 1-2 fayanslık ufak bir yer açılır.",
+            "Re-Sa Tesisat olarak boruyu onardıktan sonra açılan o küçük fayans alanını da kendimiz kapatıp derzini çekiyoruz; böylece banyonuz aynı gün tekrar kullanılabilir hale geliyor."
+          ]
+        }
+      ],
+      "sortOrder": 1
+    },
+    {
+      "slug": "peteklerin-alti-neden-soguk-kalir-temizlik-sart-mi",
+      "title": "Peteklerin Altı Neden Soğuk Kalır? Temizlik Gerçekten Şart mı?",
+      "category": "isitma",
+      "categoryLabel": "Isıtma & Gaz",
+      "date": "2 Aralık 2026",
+      "readTime": "3 dk okuma",
+      "image": "https://static.wixstatic.com/media/e82176_9bc5066bc6b54df288bc33afb5b1bc87~mv2.jpg",
+      "excerpt": "Kombiyi yüksek derecede yaktığınız halde odalar kırılmıyorsa sebebi çoğu zaman petek dibinde biriken çamur ve kireç tabakasıdır. Havasını almak ne zaman yeter, makine ne zaman gerekir?",
+      "summaryBox": "Peteğin üstü soğuk, altı sıcaksa içinde hava vardır ve purjörden havasını almak yeterlidir. Üstü sıcak ama alt kısmı tamamen soğuksa içeride tortu birikmiştir; makineli petek temizliği gerekir.",
+      "relatedServiceSlug": "petek-temizligi",
+      "tags": [
+        "Petek Temizliği",
+        "Kombi",
+        "Yakıt Tasarrufu"
+      ],
+      "sections": [
+        {
+          "heading": "Hava mı var, tortu mu birikmiş?",
+          "paragraphs": [
+            "Kış başında en sık karşılaştığımız soru, peteklerin neden yarım ısındığıdır. Elinizi peteğin üzerine koyduğunuzda üst tarafı soğuk, alt tarafı sıcaksa içeride hava sıkışmış demektir. Küçük bir purjör anahtarıyla havasını aldığınızda sorun çoğu zaman düzelir.",
+            "Ancak üst taraf sıcak olmasına rağmen alt kısım ve özellikle kombiye en uzak odadaki petek soğuk kalıyorsa, tesisat suyunun içindeki pas ve kireç dibe çökerek suyun dönüşünü tıkamıştır."
+          ]
+        },
+        {
+          "heading": "Makineli temizlik evi kirletir mi?",
+          "paragraphs": [
+            "Birçok kişi evin içi batacak endişesiyle petek yıkatmayı erteliyor. Oysa modern çift yönlü yıkama makineleri banyodaki havlupana veya tek bir peteğe kapalı hortumla bağlanır.",
+            "Odalardaki petekler yerinden sökülmez, halılara veya parkelere su damlamaz. İşlem sonunda kombi altındaki pislik tutucu filtre de temizlenip sistem dengelenir."
+          ],
+          "bullets": [
+            "Ortalama 3+1 bir dairenin temizliği 1 ila 1.5 saat sürer.",
+            "2 yılda bir yaptırmak kombinin devirdaim pompasının ömrünü uzatır.",
+            "Isı tüm odalara eşit dağıldığı için kombiyi daha düşük derecede yakabilirsiniz."
+          ]
+        }
+      ],
+      "sortOrder": 2
+    },
+    {
+      "slug": "gomme-rezervuar-surekli-su-akitiyorsa-faturaniz-ne-kadar-artar",
+      "title": "Gömme Rezervuar Sürekli Su Akıtıyorsa Duvar Kırılır mı?",
+      "category": "tamirat",
+      "categoryLabel": "Tamirat & Bakım",
+      "date": "25 Kasım 2026",
+      "readTime": "3 dk okuma",
+      "image": "https://static.wixstatic.com/media/e82176_5204021aff2a4deaa177f38e39fb3a00~mv2.jpg",
+      "excerpt": "Klozetin içine ince bir çizgi halinde akan su masum görünse de ayda tonlarca su israfına yol açar. Gömme rezervuar tamirinde duvarın kırılmadığını biliyor muydunuz?",
+      "summaryBox": "Gömme rezervuar tamirinde duvar veya fayans kesinlikle kırılmaz. Tüm şamandıra, boşaltma grubu ve contalar ön basma butonunun arkasındaki servis boşluğundan değiştirilir.",
+      "relatedServiceSlug": "gomme-rezervuar-ic-takim-degisimi",
+      "tags": [
+        "Gömme Rezervuar",
+        "Klozet",
+        "Su Tasarrufu"
+      ],
+      "sections": [
+        {
+          "heading": "İnce bir sızıntı faturayı nasıl katlar?",
+          "paragraphs": [
+            "Klozetin içine sessizce akan su, 24 saat boyunca kesintisiz devam ettiği için günde yüzlerce litre suyun boşa gitmesine neden olur. Çoğu ev sahibi bunu ancak normalin iki katı gelen su faturasını görünce fark eder.",
+            "Sorun genellikle kireçlenen şamandıranın suyu kesememesinden veya alt boşaltma contasının zamanla sertleşip suyu kaçırmasından kaynaklanır."
+          ]
+        },
+        {
+          "heading": "Markaya göre doğru iç takım seçimi",
+          "paragraphs": [
+            "Geberit, Vitra, Kale, Serel, Grohe veya Visam gibi markaların iç mekanizmaları birbirinden farklıdır. Bu yüzden WhatsApp’tan sadece basma kapağının fotoğrafını göndermeniz bizim için yeterlidir.",
+            "Fotoğrafa bakıp markaya birebir uyan iç takımı yanımızda getiriyor, ön kapağı söküp ortalama 30 dakika içinde temiz şekilde değiştiriyoruz."
+          ]
+        }
+      ],
+      "sortOrder": 3
+    },
+    {
+      "slug": "evde-dogalgaz-kokusu-alindiginda-yapilmasi-gerekenler",
+      "title": "Evde Doğalgaz Kokusu Alındığında Yapılması Gereken 5 Adım",
+      "category": "isitma",
+      "categoryLabel": "Isıtma & Gaz",
+      "date": "18 Kasım 2026",
+      "readTime": "3 dk okuma",
+      "image": "https://static.wixstatic.com/media/e82176_3ea6ed8eff0a41db83f63e5946cdf3fe~mv2.jpg",
+      "excerpt": "Ocak arkası, kombi dolabı veya sayaç yanında gaz kokusu hissettiğinizde kendinizi ve ailenizi güvene almak için uygulamanız gereken hayati kurallar.",
+      "summaryBox": "Gaz kokusu aldığınızda ana gaz vanasını kapatın, pencereleri açın, elektrik düğmelerine veya kapı ziline kesinlikle dokunmayın. Daire dışından 187’yi veya yetkili tesisatçıyı arayın.",
+      "relatedServiceSlug": "dogalgaz-kacagi-tespiti-onarimi",
+      "tags": [
+        "Doğalgaz Kaçağı",
+        "Güvenlik",
+        "Acil Müdahale"
+      ],
+      "sections": [
+        {
+          "heading": "İlk anda yapılacak doğru hamleler",
+          "paragraphs": [
+            "Doğalgaz normalde kokusuzdur; kaçak olduğunda hemen fark edilmesi için özel olarak çürük sarımsağı andıran bir koku eklenir. Bu kokuyu hafif bile olsa hissettiğinizde ihmal etmemek gerekir."
+          ],
+          "bullets": [
+            "Sayaç yanındaki veya daire içindeki ana gaz vanasını hemen kapatın.",
+            "Kapı ve pencereleri sonuna kadar açıp ortamı havalandırın.",
+            "Lambaları açıp kapatmayın, prizden fiş çekmeyin, telefonla içeride görüşmeyin.",
+            "Çakmak, kibrit veya ocak çakmağını kesinlikle kullanmayın.",
+            "Güvenli bir alana çıkıp destek isteyin."
+          ]
+        },
+        {
+          "heading": "Kaçak en çok nerelerden çıkar?",
+          "paragraphs": [
+            "Daire içi doğalgaz kaçaklarının büyük bölümü ocak arkasındaki eski fleks hortumlardan, kombi altındaki gevşeyen rakorlardan veya zamanla contası kuruyan vanalardan kaynaklanır.",
+            "Dijital gaz dedektörüyle tüm ek yerlerini kontrol edip arızalı parçayı TSE onaylı yenisiyle değiştiriyor, basınç testini yapmadan hattı teslim etmiyoruz."
+          ]
+        }
+      ],
+      "sortOrder": 4
+    },
+    {
+      "slug": "kombi-basinci-surekli-dusuyorsa-sorun-nerede",
+      "title": "Kombi Basıncı Sürekli Düşüyorsa Sorun Kombide mi, Tesisatta mı?",
+      "category": "kacak",
+      "categoryLabel": "Su & Kaçak",
+      "date": "10 Kasım 2026",
+      "readTime": "4 dk okuma",
+      "image": "https://static.wixstatic.com/media/e82176_44a26c74ed8b42569bee765dfff7ccfe~mv2.jpg",
+      "excerpt": "Kombiye haftada birkaç kez su basmak zorunda kalıyorsanız bunu alışkanlık haline getirmeyin. Basınç düşüşünün arkasındaki gizli sebepleri basitçe inceledik.",
+      "summaryBox": "Kombi altından damlama yoksa ve bar göstergesi birkaç günde 1.5’ten 0’a iniyorsa, ya kombinin genleşme tankı havasız kalmıştır ya da zemin altındaki kalorifer borularında gizli bir su kaçağı vardır.",
+      "relatedServiceSlug": "kamerali-kacak-su-tespiti",
+      "tags": [
+        "Kombi Basıncı",
+        "Kalorifer Kaçağı",
+        "Termal Kamera"
+      ],
+      "sections": [
+        {
+          "heading": "Önce gözle görünen yerleri kontrol edin",
+          "paragraphs": [
+            "Kombiye sürekli su basmak, tesisata her seferinde yeni oksijen ve kireç girmesi demektir; bu da peteklerin daha çabuk paslanmasına yol açar. İlk olarak tüm petek vanalarının altına peçete koyarak çok ince bir sızıntı olup olmadığına bakın.",
+            "Kombinin altındaki emniyet ventilinden su damlıyorsa genleşme tankı veya doldurma musluğu arızalı olabilir."
+          ]
+        },
+        {
+          "heading": "Hiçbir yerde ıslaklık yoksa gizli kaçak olabilir",
+          "paragraphs": [
+            "Petek vanaları ve kombi altı tamamen kuruysa, şap altından geçen kalorifer borularında mikro bir kaçak olabilir. Sıcak su buharlaştığı için tavanda hemen iz bırakmayabilir.",
+            "Bu durumda kalorifer hattını basınç testine alıp termal kamerayla sıcak suyun dağıldığı noktayı kırmadan tespit ediyoruz."
+          ]
+        }
+      ],
+      "sortOrder": 5
+    },
+    {
+      "slug": "su-kacagi-tamirinden-sonra-kirilan-fayanslar-nasil-kapatilir",
+      "title": "Su Kaçağı Tamirinden Sonra Kırılan Fayanslar Nasıl Kapatılır?",
+      "category": "rehber",
+      "categoryLabel": "Pratik Rehber",
+      "date": "3 Kasım 2026",
+      "readTime": "3 dk okuma",
+      "image": "https://static.wixstatic.com/media/e82176_5a758d7ddf2f4c6f9110d1adbf024ab5~mv2.jpg",
+      "excerpt": "Boru tamiri bittikten sonra duvarda veya zeminde açık kalan 1-2 fayans için ayrı usta bulmak neden zorlaşır? Temiz ve su geçirmeyen kapatma nasıl yapılmalı?",
+      "summaryBox": "Tamir sonrası açılan alan önce sızdırmazlık testinden geçmeli, ardından düzgün sıva ve esnek seramik yapıştırıcı ile kapatılıp silikonlu derz çekilmelidir. Yedek fayansınız yoksa uyumlu ton seçilebilir.",
+      "relatedServiceSlug": "seramik-fayans-onarim-doseme",
+      "tags": [
+        "Seramik Onarımı",
+        "Fayans",
+        "Banyo Tamiri"
+      ],
+      "sections": [
+        {
+          "heading": "Tamir sonrası hemen kapatmamak gerekir mi?",
+          "paragraphs": [
+            "Boru onarımı biter bitmez suyu açıp hattı basınç altında mutlaka kontrol etmek gerekir. Ek yerinde en ufak bir terleme bile olmadığından emin olduktan sonra kapatma işlemine geçilir.",
+            "Eğer evde tadilattan kalma 1-2 adet yedek fayansınız varsa aynı gün orijinal görüntüsüne birebir kavuşturmak mümkündür."
+          ]
+        },
+        {
+          "heading": "Küçük iş için ikinci bir usta beklemeyin",
+          "paragraphs": [
+            "Büyük seramik ustaları genellikle 2-3 fayanslık ufak tamiratlar için gelmek istemez veya yüksek ücretler çıkarır. Biz tesisat ve seramik işini birlikte yaptığımız için boruyu onardıktan sonra kırılan yeri de aynı gün kapatıp derzini çekiyoruz."
+          ]
+        }
+      ],
+      "sortOrder": 6
+    }
+  ]
+}

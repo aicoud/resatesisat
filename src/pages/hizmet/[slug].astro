@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BRAND, snapshot } from '../../lib/seo.js';
+export const prerender = false;
+
+const { slug } = Astro.params;
+const service = snapshot.services.find((s) => s.slug === slug);
+if (!service) return Astro.rewrite('/404');
+---
+<Base
+  path={`/hizmet/${service.slug}`}
+  title={`${service.title} | ${BRAND} Avrupa Yakası`}
+  description={service.shortDesc}
+  image={service.image}
+  service={service}
+/>

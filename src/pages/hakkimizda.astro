@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { BRAND, S } from '../lib/seo.js';
+export const prerender = false;
+---
+<Base
+  path="/hakkimizda"
+  title={`Hakkımızda | ${BRAND}`}
+  description="Esenyurt’taki sabit dükkanımız ve mobil servis araçlarımızla İstanbul Avrupa Yakası genelinde tesisat ve seramik işleri yapıyoruz. Başlamadan önce net fiyat söylüyoruz."
+  image={S.aboutImage}
+/>

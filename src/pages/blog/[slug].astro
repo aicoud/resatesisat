@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BRAND, snapshot } from '../../lib/seo.js';
+export const prerender = false;
+
+const { slug } = Astro.params;
+const post = snapshot.blogPosts.find((p) => p.slug === slug);
+if (!post) return Astro.rewrite('/404');
+---
+<Base
+  path={`/blog/${post.slug}`}
+  title={`${post.title} | ${BRAND} Blog`}
+  description={post.excerpt}
+  image={post.image}
+  post={post}
+/>

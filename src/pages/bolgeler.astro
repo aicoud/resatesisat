@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { BRAND, S } from '../lib/seo.js';
+export const prerender = false;
+---
+<Base
+  path="/bolgeler"
+  title={`Hizmet Bölgeleri (Avrupa Yakası) | ${BRAND}`}
+  description="Esenyurt merkezli mobil servis araçlarımızla Bakırköy, Beylikdüzü, Avcılar, Başakşehir, Şişli, Beşiktaş dahil Avrupa Yakası’ndaki 25 ilçenin tamamına geliyoruz."
+  image={S.aboutImage}
+/>

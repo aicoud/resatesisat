@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BRAND, S } from '../../lib/seo.js';
+export const prerender = false;
+---
+<Base
+  path="/blog"
+  title={`Blog ve Pratik Tesisat Rehberleri | ${BRAND}`}
+  description="Su kaçağı, petek temizliği, doğalgaz güvenliği ve ev içi küçük tamiratlar hakkında sahadaki tecrübemizden kısa, anlaşılır yazılar."
+  image={S.ceramicImage}
+/>

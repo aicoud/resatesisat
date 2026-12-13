@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { BRAND, S } from '../lib/seo.js';
+export const prerender = false;
+---
+<Base
+  path="/"
+  title={`Sayfa bulunamadı | ${BRAND}`}
+  description="Aradığınız sayfa taşınmış ya da kaldırılmış olabilir. Anasayfadan devam edebilirsiniz."
+  image={S.heroImage}
+/>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { BRAND, S } from '../lib/seo.js';
+export const prerender = false;
+---
+<Base
+  path="/iletisim"
+  title={`İletişim | ${BRAND}`}
+  description={`${BRAND} iletişim: ${S.phoneDisplay}. ${S.addressFull}. ${S.workingHours}.`}
+  image={S.aboutImage}
+/>
