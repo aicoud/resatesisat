@@ -2582,10 +2582,10 @@ export default function App({ initialPath }) {
 
   const navLinks = [
     { label: 'Anasayfa', path: '/' },
+    { label: 'Hakkımızda', path: '/hakkimizda' },
     { label: 'Hizmetler', path: '/hizmetler' },
     { label: 'Bölgeler', path: '/bolgeler' },
     { label: 'Blog', path: '/blog' },
-    { label: 'Hakkımızda', path: '/hakkimizda' },
     { label: 'İletişim', path: '/iletisim' }
   ];
 
@@ -2779,6 +2779,17 @@ export default function App({ initialPath }) {
           </div>
         </div>
       </footer>
+
+      {/* SAĞ ALT WHATSAPP BUTONU */}
+      <a
+        href={buildWhatsAppLink('Merhaba, tesisat işi için bilgi almak istiyorum.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp ile yazın"
+        className="fixed right-4 bottom-24 md:bottom-6 md:right-6 z-[60] w-14 h-14 rounded-full bg-[#1FA855] hover:bg-[#178a45] text-white shadow-lg shadow-black/25 flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FA855]"
+      >
+        <MessageCircle className="w-7 h-7" />
+      </a>
 
       {/* MOBİL SABİT ALT ÇUBUK */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-neutral-200 p-2.5 grid grid-cols-2 gap-2.5">
