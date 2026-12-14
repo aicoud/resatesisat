@@ -10,7 +10,7 @@ const businessNode = {
   '@id': `${SITE_URL}/#business`,
   name: BRAND,
   url: SITE_URL,
-  telephone: '+905333446704',
+  telephone: ['+905333446704', '+905363942863'],
   image: S.heroImage,
   logo: `${SITE_URL}/assets/logo.png`,
   priceRange: '₺₺',

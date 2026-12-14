@@ -158,6 +158,8 @@ const BookOpen = (props) => (
 // RESA ÖZEL LOGO BİLEŞENİ (MİNİMAL GEOMETRİK SVG)
 // ============================================================================
 
+const PHONE2 = { display: '0536 394 28 63', href: 'tel:+905363942863' };
+
 const ReSaLogo = ({ className = 'h-11' }) => (
   <img
     src="/assets/logo.png"
@@ -1899,6 +1901,12 @@ const ContactPage = ({ onNavigate }) => {
                 >
                   {SITE_INFO.phoneDisplay}
                 </a>
+                <a
+                  href={PHONE2.href}
+                  className="block font-heading font-bold text-2xl text-neutral-900 hover:text-[#C83228] transition-colors mt-1"
+                >
+                  {PHONE2.display}
+                </a>
               </div>
 
               <div>
@@ -2741,6 +2749,13 @@ export default function App({ initialPath }) {
                   className="font-heading font-bold text-base text-neutral-950 hover:text-[#C83228] transition-colors"
                 >
                   {SITE_INFO.phoneDisplay}
+                </a>
+                <br />
+                <a
+                  href={PHONE2.href}
+                  className="font-heading font-bold text-base text-neutral-950 hover:text-[#C83228] transition-colors"
+                >
+                  {PHONE2.display}
                 </a>
               </p>
               <p className="text-xs text-neutral-500">{SITE_INFO.workingHours}</p>
