@@ -3,9 +3,9 @@ import App from '../components/App.jsx';
 import { SITE_URL, BRAND, buildSchema } from '../lib/seo.js';
 import '../styles/global.css';
 
-const { path, title, description, image, service, post, location } = Astro.props;
+const { path, title, description, image, service, post } = Astro.props;
 const canonical = `${SITE_URL}${path}`;
-const schema = buildSchema({ path, service, post, location });
+const schema = buildSchema({ path, service, post });
 ---
 <!doctype html>
 <html lang="tr">
@@ -46,6 +46,6 @@ const schema = buildSchema({ path, service, post, location });
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="bg-white text-neutral-900 antialiased">
-    <App client:idle initialPath={path} location={location} />
+    <App client:idle initialPath={path} />
   </body>
 </html>

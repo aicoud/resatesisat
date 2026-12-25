@@ -1,9 +1,6 @@
 import fs from 'node:fs';
 
 const snapshot = JSON.parse(fs.readFileSync(new URL('../src/data/snapshot.json', import.meta.url), 'utf8'));
-const locations = JSON.parse(
-  fs.readFileSync(new URL('../src/data/locations/index.json', import.meta.url), 'utf8')
-);
 const SITE_URL = 'https://www.resatesisat.com';
 const paths = [
   '/',
@@ -13,7 +10,6 @@ const paths = [
   '/hakkimizda',
   '/iletisim',
   ...snapshot.services.map((s) => `/hizmet/${s.slug}`),
-  ...locations.flatMap((d) => [d.path, ...d.services.map((x) => x[1]), ...d.places.map((x) => x[1])]),
   ...snapshot.blogPosts.map((p) => `/blog/${p.slug}`)
 ];
 const today = new Date().toISOString().slice(0, 10);

@@ -109,7 +109,7 @@ Tarayıcı önbelleği yüzünden eski sürümü görebilirsin, adrese `?v=2` gi
 /blog/<slug>                      200
 /bolgeler /hakkimizda /iletisim   200
 /hizmetler.html                   301 -> /hizmetler
-/sitemap-index.xml                200, 58 adres
+/sitemap-index.xml                200, 24 adres
 ```
 
 ## Bilinmesi gereken Wix tuhaflıkları
@@ -137,7 +137,6 @@ Ziyaretçi oturumu `https://www.wixapis.com/oauth2/token` üzerinden anonim olar
 - Google İşletme Profili açılmalı. Yerel aramada en çok işe yarayan şey bu.
 - Meta başlık ve açıklamalar CMS'e taşınmalı ki SEO tarafı kod görmeden çalışabilsin.
 - İlçe bazlı sayfalar (`/bolge/bakirkoy` gibi) üretilmeli.
-- İlçe ve mahalle sayfaları (`/esenyurt`, `/esenyurt/...`) `src/data/locations/` içinde. `esenyurt.json` sayfa metinleri, `index.json` footer ve `/bolgeler` bağlantıları. Yeni ilçe eklerken: yeni json, `index.json` kaydı, `src/pages/<ilce>/` rotaları ve sitemap. Metinler tarayıcı paketine girmesin diye sayfaya sunucudan `location` olarak geçiyor, `App.jsx` içinde sayfa json'unu import etme.
 - Hizmet yazıları `src/data/articles/` içinde. Yeni hizmet eklerken: CMS `Services` kaydı, `snapshot.json`, yazı dosyası, `serviceArticles.js` ve sitemap.
 - Doğrudan Wix'e yayın yapılırsa kod ayrıca buraya da gönderilmeli, yoksa sonraki yayın onu ezebilir.
 - Stok fotoğraflar gerçek iş fotoğraflarıyla değiştirilmeli. Wix Media'ya yüklenip CMS'teki `image` alanları güncellenince kod değişikliği gerekmez.

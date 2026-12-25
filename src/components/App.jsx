@@ -12,7 +12,6 @@ import {
   refreshFromCms
 } from '../lib/data.js';
 import { SERVICE_ARTICLES } from '../data/serviceArticles.js';
-import LOCATION_INDEX from '../data/locations/index.json';
 // ============================================================================
 // DAHİLİ SVG İKONLAR (React 18 uyumlu, harici paket çakışması olmadan)
 // ============================================================================
@@ -1895,31 +1894,6 @@ const AreasPage = ({ onNavigate }) => (
         ))}
       </section>
 
-      {/* İlçe sayfaları: hizmet ve mahalle bağlantıları */}
-      {LOCATION_INDEX.map((d) => (
-        <section key={d.path} className="pt-10 border-t border-neutral-200 space-y-8 text-neutral-700">
-          <h2 className="font-heading text-xl font-bold text-neutral-900">
-            <a href={d.path} className="hover:text-[#C83228] transition-colors">
-              {d.district} su tesisatçısı sayfaları
-            </a>
-          </h2>
-          <div className="space-y-4">
-            <h3 className="font-heading font-bold text-lg text-neutral-900">Hizmetler</h3>
-            <LocationLinks
-              items={d.services}
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-3 text-sm sm:text-base"
-            />
-          </div>
-          <div className="space-y-4">
-            <h3 className="font-heading font-bold text-lg text-neutral-900">Mahalle ve semtler</h3>
-            <LocationLinks
-              items={d.places}
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-3 text-sm sm:text-base"
-            />
-          </div>
-        </section>
-      ))}
-
       {/* Tüm 25 İlçe Listesi (SEO & GEO) */}
       <section className="pt-4 border-t border-neutral-200">
         <h2 className="font-heading text-xl font-bold text-neutral-900 mb-4">
@@ -1939,210 +1913,6 @@ const AreasPage = ({ onNavigate }) => (
     </div>
   </div>
 );
-
-// ============================================================================
-// SAYFA 4B: İLÇE, MAHALLE VE BÖLGE HİZMET SAYFALARI (/esenyurt, /esenyurt/...)
-// Metinler büyük olduğu için tarayıcı paketine girmez, sunucudan "location" olarak gelir.
-// ============================================================================
-
-const isLocationPath = (path) =>
-  LOCATION_INDEX.some((d) => path === d.path || path.startsWith(`${d.path}/`));
-
-const LocationLinks = ({ items, className = '', current }) => (
-  <ul className={className}>
-    {items.map(([label, path]) => (
-      <li key={path} className="min-w-0 break-inside-avoid">
-        <a
-          href={path}
-          aria-current={current === path ? 'page' : undefined}
-          className={`transition-colors ${
-            current === path ? 'text-[#C83228] font-medium' : 'hover:text-neutral-950'
-          }`}
-        >
-          {label}
-        </a>
-      </li>
-    ))}
-  </ul>
-);
-
-const LocationArticle = ({ sections }) => (
-  <article className="space-y-10">
-    {sections.map((section, i) => (
-      <section
-        key={section.h2}
-        className={`space-y-4 ${i ? 'pt-8 border-t border-neutral-200' : ''}`}
-      >
-        <h2 className="font-heading text-2xl font-bold text-neutral-900">{section.h2}</h2>
-        {section.b.map(([kind, value], j) => {
-          if (kind === 'h3') {
-            return (
-              <h3
-                key={`${i}-${j}`}
-                className="font-heading text-lg font-semibold text-neutral-900 pt-2"
-              >
-                {value}
-              </h3>
-            );
-          }
-          if (kind === 'ul') return <ArticleList key={`${i}-${j}`} items={value} />;
-          return <ArticleParagraphs key={`${i}-${j}`} items={[value]} />;
-        })}
-      </section>
-    ))}
-  </article>
-);
-
-const LocationPage = ({ location, onNavigate }) => {
-  const district = LOCATION_INDEX.find(
-    (d) => location.path === d.path || location.path.startsWith(`${d.path}/`)
-  );
-  const service = SERVICES.find((s) => s.slug === location.service) || SERVICES[0];
-  const isHub = location.type === 'ilce';
-
-  // Her sayfa listede kendinden sonra gelen dört hizmeti gösterir, böylece linkler eşit dağılır.
-  const siblings = district.services.filter(([, path]) => path !== location.path);
-  const ownIndex =
-    location.type === 'hizmet'
-      ? district.services.findIndex(([, path]) => path === location.path)
-      : Math.max(0, district.places.findIndex(([, path]) => path === location.path)) * 4;
-  const related = [0, 1, 2, 3].map((n) => siblings[(ownIndex + n) % siblings.length]);
-
-  return (
-    <div className="bg-white min-h-screen">
-      <Breadcrumb
-        items={[
-          { label: 'Anasayfa', path: '/' },
-          { label: 'Bölgeler', path: '/bolgeler' },
-          ...(isHub ? [] : [{ label: district.district, path: district.path }]),
-          { label: location.name }
-        ]}
-        onNavigate={onNavigate}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-8 min-w-0 space-y-10">
-            <div className="space-y-4">
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
-                {location.h1}
-              </h1>
-              <p className="text-lg text-neutral-600 leading-relaxed">{renderRich(location.lead)}</p>
-            </div>
-
-            <div className="rounded-2xl overflow-hidden aspect-[16/9] bg-neutral-100">
-              <SafeImage
-                src={service.image}
-                alt={`${location.h1}, Resa Tesisat`}
-                className="w-full h-full object-cover"
-                priority
-                sizes="(min-width: 1024px) 800px, 100vw"
-              />
-            </div>
-
-            <LocationArticle sections={location.sections} />
-
-            {isHub && (
-              <section className="space-y-6 pt-8 border-t border-neutral-200 text-neutral-700">
-                <h2 className="font-heading text-2xl font-bold text-neutral-900">
-                  {district.district} hizmet ve mahalle sayfaları
-                </h2>
-                <div className="space-y-3">
-                  <h3 className="font-heading text-lg font-semibold text-neutral-900">Hizmetler</h3>
-                  <LocationLinks
-                    items={district.services}
-                    className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3 text-base"
-                  />
-                </div>
-                <div className="space-y-3">
-                  <h3 className="font-heading text-lg font-semibold text-neutral-900">
-                    Mahalle ve semtler
-                  </h3>
-                  <LocationLinks
-                    items={district.places}
-                    className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3 text-base"
-                  />
-                </div>
-              </section>
-            )}
-
-            <ServiceFaqSection title={location.h1} faqs={location.faqs} />
-          </div>
-
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6" aria-label="İletişim ve ilgili sayfalar">
-            <div className="bg-[#F7F8FA] rounded-2xl p-6 sm:p-7 border border-neutral-200/90 space-y-5">
-              <div>
-                <h2 className="font-heading text-xl font-bold text-neutral-900">
-                  {location.type === 'hizmet'
-                    ? `${district.district} ${location.name}`
-                    : location.name}{' '}
-                  için arayın
-                </h2>
-                <p className="text-sm text-neutral-600 mt-1.5 leading-relaxed">
-                  Fotoğraf gönderirseniz telefonda ne gerektiğini söyleyelim.
-                </p>
-              </div>
-              <div className="space-y-3">
-                <a
-                  href={SITE_INFO.phoneHref}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#C83228] hover:bg-[#AE271E] text-white font-semibold text-sm transition-colors"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Ara: {SITE_INFO.phoneDisplay}</span>
-                </a>
-                <a
-                  href={buildWhatsAppLink(
-                    `Merhaba Resa Tesisat, ${location.h1} sayfasından yazıyorum. Bilgi almak istiyorum.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-sm transition-colors"
-                >
-                  <Camera className="w-4 h-4 text-emerald-400" />
-                  <span>WhatsApp&apos;tan Fotoğraf Gönder</span>
-                </a>
-              </div>
-              <div className="pt-4 border-t border-neutral-200 text-xs text-neutral-600 space-y-2">
-                <div className="flex items-start gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0 mt-0.5" />
-                  <span>{SITE_INFO.addressFull}</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <Clock className="w-3.5 h-3.5 text-neutral-400 shrink-0 mt-0.5" />
-                  <span>{SITE_INFO.workingHours}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <h2 className="font-heading font-semibold text-sm text-neutral-600">
-                {district.district} için diğer hizmetler
-              </h2>
-              <div className="space-y-2">
-                {related.map(([label, path]) => (
-                  <a
-                    key={path}
-                    href={path}
-                    className="w-full flex items-center justify-between p-3.5 rounded-xl border border-neutral-200/80 hover:border-neutral-400 transition-colors group"
-                  >
-                    <span className="font-heading font-semibold text-sm text-neutral-900 group-hover:text-[#C83228]">
-                      {label}
-                    </span>
-                    <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-[#C83228]" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div className="mt-14">
-          <QuickCtaBar />
-        </div>
-      </div>
-    </div>
-  );
-};
 
 // ============================================================================
 // SAYFA 5: HAKKIMIZDA (/hakkimizda)
@@ -2893,7 +2663,7 @@ const normalizePath = (raw) => {
 
 export const hrefFor = (path) => normalizePath(path);
 
-export default function App({ initialPath, location = null }) {
+export default function App({ initialPath }) {
   const [currentPath, setCurrentPath] = useState(
     normalizePath(initialPath || (typeof window !== 'undefined' ? window.location.pathname : '/'))
   );
@@ -2903,11 +2673,6 @@ export default function App({ initialPath, location = null }) {
 
   const navigate = (rawPath) => {
     const path = normalizePath(rawPath);
-    // Bölge sayfalarının metni sunucudan geldiği için oraya tam sayfa geçiş yapılır.
-    if (isLocationPath(path) && path !== location?.path) {
-      window.location.assign(path);
-      return;
-    }
     setCurrentPath(path);
     setMobileMenuOpen(false);
     setServicesMenuOpen(false);
@@ -2922,11 +2687,7 @@ export default function App({ initialPath, location = null }) {
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
-    const onPop = () => {
-      const path = normalizePath(window.location.pathname);
-      if (isLocationPath(path) && path !== location?.path) window.location.reload();
-      else setCurrentPath(path);
-    };
+    const onPop = () => setCurrentPath(normalizePath(window.location.pathname));
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -2949,9 +2710,7 @@ export default function App({ initialPath, location = null }) {
       '/iletisim': 'İletişim | Resa Tesisat'
     };
 
-    if (location && currentPath === location.path) {
-      document.title = location.title;
-    } else if (currentPath.startsWith('/hizmet/')) {
+    if (currentPath.startsWith('/hizmet/')) {
       const slug = currentPath.replace('/hizmet/', '');
       const found = SERVICES.find((s) => s.slug === slug);
       document.title = found
@@ -2980,9 +2739,6 @@ export default function App({ initialPath, location = null }) {
   ];
 
   const renderPage = () => {
-    if (location && currentPath === location.path) {
-      return <LocationPage location={location} onNavigate={navigate} />;
-    }
     if (currentPath === '/') return <HomePage onNavigate={navigate} />;
     if (currentPath === '/hizmetler') return <ServicesPage onNavigate={navigate} />;
     if (currentPath.startsWith('/hizmet/')) {
@@ -3033,8 +2789,7 @@ export default function App({ initialPath, location = null }) {
                 link.path === '/'
                   ? currentPath === '/'
                   : currentPath.startsWith(link.path) ||
-                    (link.path === '/hizmetler' && currentPath.startsWith('/hizmet/')) ||
-                    (link.path === '/bolgeler' && isLocationPath(currentPath));
+                    (link.path === '/hizmetler' && currentPath.startsWith('/hizmet/'));
               const linkClass = `text-sm font-medium transition-colors cursor-pointer py-1 ${
                 isActive ? 'text-[#C83228]' : 'text-neutral-600 hover:text-neutral-950'
               }`;
@@ -3306,38 +3061,6 @@ export default function App({ initialPath, location = null }) {
               <p className="text-xs text-neutral-500">{SITE_INFO.workingHours}</p>
             </div>
           </div>
-
-          {/* İlçe blokları: üstteki dört sütunla aynı ızgarayı kullanır */}
-          {LOCATION_INDEX.map((d) => (
-            <nav
-              key={d.path}
-              aria-label={`${d.district} sayfaları`}
-              className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.8fr_1.2fr_1.2fr] gap-10 py-10 border-b border-neutral-200 items-start text-sm"
-            >
-              <div>
-                <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">
-                  <a href={d.path} className="hover:text-[#C83228] transition-colors">
-                    {d.district} Tesisat Hizmetleri
-                  </a>
-                </h3>
-                <LocationLinks
-                  items={d.services}
-                  current={currentPath}
-                  className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 sm:gap-x-10 gap-y-2.5"
-                />
-              </div>
-              <div className="lg:col-span-3">
-                <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">
-                  {d.district} Mahalle ve Semtleri
-                </h3>
-                <LocationLinks
-                  items={d.places}
-                  current={currentPath}
-                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[0.8fr_1.2fr_1.2fr] gap-x-6 lg:gap-x-10 gap-y-2.5"
-                />
-              </div>
-            </nav>
-          ))}
 
           <div className="pt-6 pb-14 md:pb-0 grid grid-cols-1 md:grid-cols-3 md:gap-x-10 items-center gap-3 text-center md:text-left text-xs text-neutral-600">
             <span>&copy; 2026 {SITE_INFO.brandFullName} · İstanbul Avrupa Yakası</span>
