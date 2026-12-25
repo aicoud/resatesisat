@@ -109,7 +109,7 @@ Tarayıcı önbelleği yüzünden eski sürümü görebilirsin, adrese `?v=2` gi
 /blog/<slug>                      200
 /bolgeler /hakkimizda /iletisim   200
 /hizmetler.html                   301 -> /hizmetler
-/sitemap-index.xml                200, 23 adres
+/sitemap-index.xml                200, 24 adres
 ```
 
 ## Bilinmesi gereken Wix tuhaflıkları
@@ -137,7 +137,7 @@ Ziyaretçi oturumu `https://www.wixapis.com/oauth2/token` üzerinden anonim olar
 - Google İşletme Profili açılmalı. Yerel aramada en çok işe yarayan şey bu.
 - Meta başlık ve açıklamalar CMS'e taşınmalı ki SEO tarafı kod görmeden çalışabilsin.
 - İlçe bazlı sayfalar (`/bolge/bakirkoy` gibi) üretilmeli.
-- Hizmet sayfalarının içeriği kalınlaştırılmalı, şu an 220-340 kelime arası.
+- Hizmet sayfalarının içeriği kalınlaştırılmalı, şu an 220-340 kelime arası. Örnek: `dusakabin-montaji-tamiri`. Uzun yazı `Services` koleksiyonundaki `article` alanından gelir (başlık, paragraf, madde, tablo, cta blokları).
 - Stok fotoğraflar gerçek iş fotoğraflarıyla değiştirilmeli. Wix Media'ya yüklenip CMS'teki `image` alanları güncellenince kod değişikliği gerekmez.
 
 ## Çalışma düzeni

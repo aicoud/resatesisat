@@ -596,7 +596,7 @@ const HomePage = ({ onNavigate }) => {
               {/* Sade Kategori Seçici */}
               <div className="flex flex-wrap gap-2">
                 {[
-                  { id: 'all', label: 'Hepsi (11)' },
+                  { id: 'all', label: `Hepsi (${SERVICES.length})` },
                   { id: 'su', label: 'Su & Kaçak' },
                   { id: 'isitma', label: 'Isıtma & Gaz' },
                   { id: 'vitrifiye', label: 'Vitrifiye & Tamir' },
@@ -1503,6 +1503,146 @@ const ServicesPage = ({ onNavigate }) => {
 // SAYFA 3: DİNAMİK HİZMET DETAYI (/hizmet/:slug)
 // ============================================================================
 
+// Uzun hizmet yazıları: CMS'teki "article" alanından gelir, alan boşsa bölüm çıkmaz.
+// Metin içinde **kalın** ve [bağlantı](/adres) yazılabilir.
+const RichText = ({ text, onNavigate }) =>
+  text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)]*\))/g).map((part, i) => {
+    if (part.startsWith('**')) {
+      return (
+        <strong key={i} className="font-semibold text-neutral-900">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    const link = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
+    if (link) {
+      return (
+        <a
+          key={i}
+          href={hrefFor(link[2])}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(link[2]);
+          }}
+          className="font-medium text-[#C83228] underline underline-offset-4 decoration-[#C83228]/40 hover:decoration-[#C83228]"
+        >
+          {link[1]}
+        </a>
+      );
+    }
+    return part;
+  });
+
+const ArticleCta = ({ cta, service }) => (
+  <aside className="rounded-2xl bg-neutral-950 text-white p-6 sm:p-7 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+    <div className="max-w-md">
+      <p className="font-heading font-bold text-lg sm:text-xl">{cta.title}</p>
+      <p className="text-sm text-neutral-300 mt-1.5 leading-relaxed">{cta.text}</p>
+    </div>
+    <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+      <a
+        href={SITE_INFO.phoneHref}
+        className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#C83228] hover:bg-[#AE271E] text-white font-semibold text-sm transition-colors"
+      >
+        <Phone className="w-4 h-4" />
+        <span>Hemen Ara</span>
+      </a>
+      <a
+        href={buildWhatsAppLink(`Merhaba Resa Tesisat, "${service.title}" için fotoğraf göndermek istiyorum.`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-white hover:bg-neutral-200 text-neutral-900 font-semibold text-sm transition-colors"
+      >
+        <Camera className="w-4 h-4" />
+        <span>Fotoğraf Gönder</span>
+      </a>
+    </div>
+  </aside>
+);
+
+const ServiceArticle = ({ service, onNavigate }) => (
+  <div className="space-y-10 pt-4 border-t border-neutral-200">
+    {service.article.map((block, idx) =>
+      block.cta ? (
+        <ArticleCta key={idx} cta={block.cta} service={service} />
+      ) : (
+        <section key={idx} className="space-y-4">
+          <h2 className="font-heading text-2xl font-bold text-neutral-900">{block.heading}</h2>
+          {(block.paragraphs || []).map((p) => (
+            <p key={p} className="text-neutral-700 text-base leading-relaxed">
+              <RichText text={p} onNavigate={onNavigate} />
+            </p>
+          ))}
+          {block.bullets && (
+            <ul className="space-y-3">
+              {block.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-3 text-neutral-700 text-base leading-relaxed">
+                  <Check className="w-5 h-5 text-[#C83228] shrink-0 mt-0.5" />
+                  <span>
+                    <RichText text={b} onNavigate={onNavigate} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {block.table && (
+            <table className="w-full text-left text-sm sm:text-base border-y border-neutral-200">
+              <thead className="hidden sm:table-header-group">
+                <tr className="border-b border-neutral-200">
+                  {block.table.head.map((h) => (
+                    <th key={h} scope="col" className="py-3 pr-4 font-heading font-semibold text-sm text-neutral-900">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-200">
+                {block.table.rows.map((row) => (
+                  <tr key={row[0]} className="block sm:table-row py-3 sm:py-0">
+                    {row.map((cell, c) => (
+                      <td
+                        key={c}
+                        className={`block sm:table-cell align-top py-0.5 sm:py-3 pr-4 leading-relaxed ${
+                          c === 0 ? 'font-medium text-neutral-900' : 'text-neutral-700'
+                        }`}
+                      >
+                        {c > 0 && (
+                          <span className="sm:hidden text-neutral-500">{block.table.head[c]}: </span>
+                        )}
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+      )
+    )}
+  </div>
+);
+
+// Kenar çubuğunda birbiriyle ilgili işler öne gelsin diye. Listede olmayan sayfa ilk üç hizmeti gösterir.
+const RELATED_SLUGS = {
+  'dusakabin-montaji-tamiri': [
+    'seramik-fayans-onarim-doseme',
+    'batarya-degisimi',
+    'kamerali-kacak-su-tespiti'
+  ],
+  'seramik-fayans-onarim-doseme': [
+    'dusakabin-montaji-tamiri',
+    'kamerali-kacak-su-tespiti',
+    'petek-temizligi'
+  ],
+  'batarya-degisimi': ['dusakabin-montaji-tamiri', 'kamerali-kacak-su-tespiti', 'petek-temizligi'],
+  'klozet-degisimi-montaji': [
+    'dusakabin-montaji-tamiri',
+    'kamerali-kacak-su-tespiti',
+    'petek-temizligi'
+  ]
+};
+
 const ServiceDetailPage = ({ slug, onNavigate }) => {
   const service = useMemo(
     () => SERVICES.find((s) => s.slug === slug) || SERVICES[0],
@@ -1510,7 +1650,12 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
   );
 
   const related = useMemo(
-    () => SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3),
+    () => {
+      const picked = (RELATED_SLUGS[service.slug] || [])
+        .map((relSlug) => SERVICES.find((s) => s.slug === relSlug))
+        .filter(Boolean);
+      return picked.length ? picked : SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+    },
     [service.slug]
   );
 
@@ -1597,6 +1742,10 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
                 {service.equipment}
               </p>
             </section>
+
+            {service.article && service.article.length > 0 && (
+              <ServiceArticle service={service} onNavigate={onNavigate} />
+            )}
 
             {/* Bu İşle İlgili Sorular */}
             <section className="space-y-4 pt-4 border-t border-neutral-200">
@@ -1796,8 +1945,8 @@ const AboutPage = ({ onNavigate }) => (
           </h1>
           <p className="text-neutral-600 text-base leading-relaxed">
             Resa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına su kaçağı tespiti,
-            petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, kombi ve petek
-            montajı gibi tüm tesisat işleri için mobil servis araçlarımızla hizmet veriyoruz.
+            petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, duşakabin, kombi ve
+            petek montajı gibi tüm tesisat işleri için mobil servis araçlarımızla hizmet veriyoruz.
           </p>
           <p className="text-neutral-600 text-base leading-relaxed">
             Boru tamiri bittikten sonra kırılan fayansları da kendimiz kapatıyoruz; böylece ev

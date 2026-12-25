@@ -171,7 +171,13 @@ export const refreshFromCms = async () => {
     if (services.length) {
       refill(
         SERVICES,
-        services.map((r) => ({ ...r, faqs: unwrap(r.faqs), whenToCall: r.whenToCall || [], steps: r.steps || [] }))
+        services.map((r) => ({
+          ...r,
+          faqs: unwrap(r.faqs),
+          article: unwrap(r.article),
+          whenToCall: r.whenToCall || [],
+          steps: r.steps || []
+        }))
       );
     }
 
