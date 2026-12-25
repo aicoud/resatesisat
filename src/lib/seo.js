@@ -49,9 +49,45 @@ const faqNode = (pairs) => ({
   }))
 });
 
-export const buildSchema = ({ path, service, post }) => {
+export const buildSchema = ({ path, service, post, location }) => {
   const graph = [businessNode];
-  if (service) {
+  if (location) {
+    const url = `${SITE_URL}${path}`;
+    const { district } = location;
+    const city = { '@type': 'City', name: 'İstanbul' };
+    // Hoşdere idari olarak Başakşehir'e bağlı, diğer yerler sayfanın ilçesinde.
+    const parent = location.slug.startsWith('hosdere') ? 'Başakşehir' : district.name;
+    const districtNode = { '@type': 'AdministrativeArea', name: parent, containedInPlace: city };
+    graph.push({
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: location.h1,
+      serviceType: location.type === 'hizmet' ? location.name : 'Su tesisatçısı',
+      description: location.desc,
+      url,
+      provider: { '@id': `${SITE_URL}/#business` },
+      areaServed:
+        location.type === 'mahalle'
+          ? { '@type': 'Place', name: location.name, containedInPlace: districtNode }
+          : districtNode
+    });
+    const crumbs = [
+      ['Anasayfa', '/'],
+      ['Bölgeler', '/bolgeler'],
+      [district.name, district.path],
+      ...(location.type === 'ilce' ? [] : [[location.name, path]])
+    ];
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([name, p], i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name,
+        item: `${SITE_URL}${p}`
+      }))
+    });
+    graph.push(faqNode(location.faqs));
+  } else if (service) {
     graph.push({
       '@type': 'Service',
       name: service.title,

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { snapshot } from '../../lib/seo.js';
+import pages from '../../data/locations/esenyurt.json';
+export const prerender = false;
+
+const page = pages.find((p) => p.slug === 'index');
+const service = snapshot.services.find((s) => s.slug === page.service);
+const location = { ...page, district: { name: 'Esenyurt', path: '/esenyurt' } };
+---
+<Base
+  path={page.path}
+  title={page.title}
+  description={page.desc}
+  image={service?.image}
+  location={location}
+/>
