@@ -602,7 +602,7 @@ const HomePage = ({ onNavigate }) => {
               {/* Sade Kategori Seçici */}
               <div className="flex flex-wrap gap-2">
                 {[
-                  { id: 'all', label: 'Hepsi (11)' },
+                  { id: 'all', label: `Hepsi (${SERVICES.length})` },
                   { id: 'su', label: 'Su & Kaçak' },
                   { id: 'isitma', label: 'Isıtma & Gaz' },
                   { id: 'vitrifiye', label: 'Vitrifiye & Tamir' },
@@ -1509,16 +1509,24 @@ const ServicesPage = ({ onNavigate }) => {
 // SAYFA 3: DİNAMİK HİZMET DETAYI (/hizmet/:slug)
 // ============================================================================
 
-// **kalın** işaretlerini <strong> etiketine çevirir
+// **kalın** işaretlerini <strong>, [metin](/adres) yazımını site içi bağlantı yapar
 const renderRich = (text) =>
   String(text)
-    .split(/(\*\*[^*]+\*\*)/g)
+    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)]*\))/g)
     .filter(Boolean)
     .map((part, i) =>
       part.startsWith('**') && part.endsWith('**') ? (
         <strong key={i} className="font-semibold text-neutral-900">
           {part.slice(2, -2)}
         </strong>
+      ) : /^\[.+\]\(\/.*\)$/.test(part) ? (
+        <a
+          key={i}
+          href={part.slice(part.indexOf('](') + 2, -1)}
+          className="font-medium text-[#C83228] underline underline-offset-4 decoration-[#C83228]/40 hover:decoration-[#C83228]"
+        >
+          {part.slice(1, part.indexOf(']('))}
+        </a>
       ) : (
         <React.Fragment key={i}>{part}</React.Fragment>
       )
@@ -1610,6 +1618,14 @@ const ServiceFaqSection = ({ title, faqs }) => {
   );
 };
 
+// "Diğer Hizmetler" kutusunda ilgili işler öne gelsin. Listede olmayan sayfa ilk üç hizmeti gösterir.
+const RELATED_SLUGS = {
+  'dusakabin-montaji-tamiri': ['seramik-fayans-onarim-doseme', 'batarya-degisimi', 'kamerali-kacak-su-tespiti'],
+  'seramik-fayans-onarim-doseme': ['dusakabin-montaji-tamiri', 'kamerali-kacak-su-tespiti', 'petek-temizligi'],
+  'batarya-degisimi': ['dusakabin-montaji-tamiri', 'kamerali-kacak-su-tespiti', 'petek-temizligi'],
+  'klozet-degisimi-montaji': ['dusakabin-montaji-tamiri', 'kamerali-kacak-su-tespiti', 'petek-temizligi']
+};
+
 const ServiceDetailPage = ({ slug, onNavigate }) => {
   const service = useMemo(
     () => SERVICES.find((s) => s.slug === slug) || SERVICES[0],
@@ -1617,7 +1633,12 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
   );
 
   const related = useMemo(
-    () => SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3),
+    () => {
+      const picked = (RELATED_SLUGS[service.slug] || [])
+        .map((relSlug) => SERVICES.find((s) => s.slug === relSlug))
+        .filter(Boolean);
+      return picked.length ? picked : SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
+    },
     [service.slug]
   );
 
@@ -1915,8 +1936,8 @@ const AboutPage = ({ onNavigate }) => (
           </h1>
           <p className="text-neutral-600 text-base leading-relaxed">
             Resa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına su kaçağı tespiti,
-            petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, kombi ve petek
-            montajı gibi tüm tesisat işleri için mobil servis araçlarımızla hizmet veriyoruz.
+            petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, duşakabin, kombi ve
+            petek montajı gibi tüm tesisat işleri için mobil servis araçlarımızla hizmet veriyoruz.
           </p>
           <p className="text-neutral-600 text-base leading-relaxed">
             Boru tamiri bittikten sonra kırılan fayansları da kendimiz kapatıyoruz; böylece ev

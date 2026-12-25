@@ -430,6 +430,42 @@
         }
       ],
       "sortOrder": 11
+    },
+    {
+      "slug": "dusakabin-montaji-tamiri",
+      "title": "Duşakabin Montajı ve Tamiri",
+      "category": "vitrifiye",
+      "categoryLabel": "Vitrifiye & Tamir",
+      "duration": "1.5 - 3 saat",
+      "tag": "Ölçü, montaj, tamir",
+      "image": "https://static.wixstatic.com/media/e82176_43315819a5d94ad089ce86c4cf56ca25~mv2.jpg",
+      "shortDesc": "Duşakabin montajı, eski kabinin sökülmesi, teker ve fitil değişimi, su sızdıran duşların onarımı. İstanbul Avrupa Yakası’nda yerinde ölçü alıyoruz.",
+      "whenToCall": [
+        "Duştan sonra kabinin önünde ya da banyo kapısının dibinde su birikiyorsa",
+        "Sürgülü kapı raydan çıkıyor, takılıyor veya kendi kendine açılıyorsa",
+        "Silikonlar kararıp kalkmışsa, fitiller sertleşip koptuysa",
+        "Küveti kaldırıp yerine duş teknesi ve kabin koymayı düşünüyorsanız",
+        "Yeni aldığınız duşakabin kutusunda montaj bekliyorsa"
+      ],
+      "steps": [
+        "Duvarın terazisini, köşenin gönyesini ve tekne kenarını ölçüyoruz. Ölçü en az üç yükseklikten alınır.",
+        "Eski kabini cam cam söküyor, duvarda ve teknede kalan silikonu kazıyıp yüzeyi kurutuyoruz.",
+        "Duvar profillerini terazide sabitliyor, delikleri fayans matkap ucuyla açıp dübelin içini silikonluyoruz.",
+        "Camları ve kapıyı takıp tekerleri ayarlıyor, mıknatısın baştan sona kapandığına bakıyoruz.",
+        "Silikonu çekiyoruz. Kuruma süresi dolunca hangi noktaya su tutup deneyeceğinizi de gösteriyoruz."
+      ],
+      "equipment": "Lazer terazi, elmas uçlu fayans matkabı, cam vantuzu, küf önleyici sıhhi silikon, yedek teker ve fitil çeşitleri",
+      "faqs": [
+        {
+          "q": "Kendi aldığım duşakabini takıyor musunuz?",
+          "a": "Evet. Kutuyu açmadan önce ölçüyü bizimle paylaşın. Yanlış ölçü varsa ürün açılmadan değişim yapmak daha kolay olur."
+        },
+        {
+          "q": "Kapının altından su geliyor, sebebi ne olabilir?",
+          "a": "En sık neden alt fitilin sertleşmesi ya da ters takılmasıdır. Fitil sağlamsa kapının terazisine bakılır, çünkü bir ucu yukarıda kalan kapı suyu tutamaz."
+        }
+      ],
+      "sortOrder": 12
     }
   ],
   "areas": {

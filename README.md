@@ -137,7 +137,8 @@ Ziyaretçi oturumu `https://www.wixapis.com/oauth2/token` üzerinden anonim olar
 - Google İşletme Profili açılmalı. Yerel aramada en çok işe yarayan şey bu.
 - Meta başlık ve açıklamalar CMS'e taşınmalı ki SEO tarafı kod görmeden çalışabilsin.
 - İlçe bazlı sayfalar (`/bolge/bakirkoy` gibi) üretilmeli.
-- Hizmet sayfalarının içeriği kalınlaştırılmalı, şu an 220-340 kelime arası. Örnek: `dusakabin-montaji-tamiri`. Uzun yazı `Services` koleksiyonundaki `article` alanından gelir (başlık, paragraf, madde, tablo, cta blokları).
+- Hizmet yazıları `src/data/articles/` içinde. Yeni hizmet eklerken: CMS `Services` kaydı, `snapshot.json`, yazı dosyası, `serviceArticles.js` ve sitemap.
+- Doğrudan Wix'e yayın yapılırsa kod ayrıca buraya da gönderilmeli, yoksa sonraki yayın onu ezebilir.
 - Stok fotoğraflar gerçek iş fotoğraflarıyla değiştirilmeli. Wix Media'ya yüklenip CMS'teki `image` alanları güncellenince kod değişikliği gerekmez.
 
 ## Çalışma düzeni
