@@ -1,4 +1,5 @@
 import snapshot from '../data/snapshot.json';
+import { SERVICE_ARTICLES } from '../data/serviceArticles.js';
 
 export const SITE_URL = 'https://www.resatesisat.com';
 export const BRAND = 'Resa Tesisat';
@@ -60,7 +61,9 @@ export const buildSchema = ({ path, service, post }) => {
       provider: { '@id': `${SITE_URL}/#business` },
       areaServed: { '@type': 'AdministrativeArea', name: 'İstanbul Avrupa Yakası' }
     });
-    if (service.faqs && service.faqs.length) graph.push(faqNode(service.faqs));
+    const extraFaqs = (SERVICE_ARTICLES[service.slug] && SERVICE_ARTICLES[service.slug].faqs) || [];
+    const allFaqs = [...(service.faqs || []), ...extraFaqs];
+    if (allFaqs.length) graph.push(faqNode(allFaqs));
   } else if (post) {
     graph.push({
       '@type': 'BlogPosting',

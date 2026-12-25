@@ -11,6 +11,7 @@ import {
   onDataChange,
   refreshFromCms
 } from '../lib/data.js';
+import { SERVICE_ARTICLES } from '../data/serviceArticles.js';
 // ============================================================================
 // DAHİLİ SVG İKONLAR (React 18 uyumlu, harici paket çakışması olmadan)
 // ============================================================================
@@ -385,6 +386,57 @@ const ServiceCard = ({ service, index, onNavigate }) => (
 // SAYFA 1: ANASAYFA (/)
 // ============================================================================
 
+// Anasayfada slider altında yer alan hızlı iletişim butonları (Hemen Ara + WhatsApp Fotoğraf)
+const QuickCtaBar = () => (
+  <div className="bg-white rounded-2xl shadow-[0_20px_50px_-20px_rgba(15,23,42,0.18)] border border-neutral-200/90 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
+    {/* Sol: Hemen Ara */}
+    <a
+      href={SITE_INFO.phoneHref}
+      className="group h-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-[#C83228] hover:bg-[#AE271E] text-white transition-all duration-300"
+    >
+      <div className="flex items-center gap-4 min-w-0">
+        <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <Phone className="w-5 h-5" />
+        </div>
+        <div className="min-w-0">
+          <span className="block text-xs text-white font-medium">
+            Acil bir durum varsa direkt arayın
+          </span>
+          <span className="block font-heading font-bold text-xl sm:text-2xl tracking-tight mt-0.5">
+            {SITE_INFO.phoneDisplay}
+          </span>
+        </div>
+      </div>
+      <ArrowRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform shrink-0" />
+    </a>
+
+    {/* Sağ: WhatsApp Fotoğraf Gönder */}
+    <a
+      href={buildWhatsAppLink(
+        'Merhaba Resa Tesisat, evdeki arızanın fotoğrafını gönderip bilgi almak istiyorum.'
+      )}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group h-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white transition-all duration-300"
+    >
+      <div className="flex items-center gap-4 min-w-0">
+        <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <Camera className="w-5 h-5" />
+        </div>
+        <div className="min-w-0">
+          <span className="block text-xs text-neutral-400 font-medium">
+            Arızanın fotoğrafını atın, ne gerektiğini bakalım
+          </span>
+          <span className="block font-heading font-bold text-lg sm:text-xl tracking-tight mt-0.5">
+            WhatsApp&apos;tan Fotoğraf Gönder
+          </span>
+        </div>
+      </div>
+      <ArrowUpRight className="w-5 h-5 text-neutral-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+    </a>
+  </div>
+);
+
 const HomePage = ({ onNavigate }) => {
   const [selectedIssueId, setSelectedIssueId] = useState(QUICK_ISSUES[0].id);
   const [activeCategory, setActiveCategory] = useState('all');
@@ -511,53 +563,7 @@ const HomePage = ({ onNavigate }) => {
       {/* 2. BANNER ALTI HIZLI YÖNLENDİRME BARI (TEK BAR: ARAMA + WHATSAPP FOTOĞRAF) */}
       <section className="relative z-10 -mt-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-[0_20px_50px_-20px_rgba(15,23,42,0.18)] border border-neutral-200/90 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
-            {/* Sol: Hemen Ara */}
-            <a
-              href={SITE_INFO.phoneHref}
-              className="group h-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-[#C83228] hover:bg-[#AE271E] text-white transition-all duration-300"
-            >
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-xs text-white font-medium">
-                    Acil bir durum varsa direkt arayın
-                  </span>
-                  <span className="block font-heading font-bold text-xl sm:text-2xl tracking-tight mt-0.5">
-                    {SITE_INFO.phoneDisplay}
-                  </span>
-                </div>
-              </div>
-              <ArrowRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform shrink-0" />
-            </a>
-
-            {/* Sağ: WhatsApp Fotoğraf Gönder */}
-            <a
-              href={buildWhatsAppLink(
-                'Merhaba Resa Tesisat, evdeki arızanın fotoğrafını gönderip bilgi almak istiyorum.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group h-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white transition-all duration-300"
-            >
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <Camera className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-xs text-neutral-400 font-medium">
-                    Arızanın fotoğrafını atın, ne gerektiğini bakalım
-                  </span>
-                  <span className="block font-heading font-bold text-lg sm:text-xl tracking-tight mt-0.5">
-                    WhatsApp&apos;tan Fotoğraf Gönder
-                  </span>
-                </div>
-              </div>
-              <ArrowUpRight className="w-5 h-5 text-neutral-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-            </a>
-          </div>
+          <QuickCtaBar />
 
           {/* Minimal Bilgi Satırı */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-neutral-600 px-1">
@@ -596,7 +602,7 @@ const HomePage = ({ onNavigate }) => {
               {/* Sade Kategori Seçici */}
               <div className="flex flex-wrap gap-2">
                 {[
-                  { id: 'all', label: `Hepsi (${SERVICES.length})` },
+                  { id: 'all', label: 'Hepsi (11)' },
                   { id: 'su', label: 'Su & Kaçak' },
                   { id: 'isitma', label: 'Isıtma & Gaz' },
                   { id: 'vitrifiye', label: 'Vitrifiye & Tamir' },
@@ -1503,144 +1509,105 @@ const ServicesPage = ({ onNavigate }) => {
 // SAYFA 3: DİNAMİK HİZMET DETAYI (/hizmet/:slug)
 // ============================================================================
 
-// Uzun hizmet yazıları: CMS'teki "article" alanından gelir, alan boşsa bölüm çıkmaz.
-// Metin içinde **kalın** ve [bağlantı](/adres) yazılabilir.
-const RichText = ({ text, onNavigate }) =>
-  text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)]*\))/g).map((part, i) => {
-    if (part.startsWith('**')) {
-      return (
+// **kalın** işaretlerini <strong> etiketine çevirir
+const renderRich = (text) =>
+  String(text)
+    .split(/(\*\*[^*]+\*\*)/g)
+    .filter(Boolean)
+    .map((part, i) =>
+      part.startsWith('**') && part.endsWith('**') ? (
         <strong key={i} className="font-semibold text-neutral-900">
           {part.slice(2, -2)}
         </strong>
-      );
-    }
-    const link = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
-    if (link) {
-      return (
-        <a
-          key={i}
-          href={hrefFor(link[2])}
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate(link[2]);
-          }}
-          className="font-medium text-[#C83228] underline underline-offset-4 decoration-[#C83228]/40 hover:decoration-[#C83228]"
-        >
-          {link[1]}
-        </a>
-      );
-    }
-    return part;
-  });
-
-const ArticleCta = ({ cta, service }) => (
-  <aside className="rounded-2xl bg-neutral-950 text-white p-6 sm:p-7 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
-    <div className="max-w-md">
-      <p className="font-heading font-bold text-lg sm:text-xl">{cta.title}</p>
-      <p className="text-sm text-neutral-300 mt-1.5 leading-relaxed">{cta.text}</p>
-    </div>
-    <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-      <a
-        href={SITE_INFO.phoneHref}
-        className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#C83228] hover:bg-[#AE271E] text-white font-semibold text-sm transition-colors"
-      >
-        <Phone className="w-4 h-4" />
-        <span>Hemen Ara</span>
-      </a>
-      <a
-        href={buildWhatsAppLink(`Merhaba Resa Tesisat, "${service.title}" için fotoğraf göndermek istiyorum.`)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-white hover:bg-neutral-200 text-neutral-900 font-semibold text-sm transition-colors"
-      >
-        <Camera className="w-4 h-4" />
-        <span>Fotoğraf Gönder</span>
-      </a>
-    </div>
-  </aside>
-);
-
-const ServiceArticle = ({ service, onNavigate }) => (
-  <div className="space-y-10 pt-4 border-t border-neutral-200">
-    {service.article.map((block, idx) =>
-      block.cta ? (
-        <ArticleCta key={idx} cta={block.cta} service={service} />
       ) : (
-        <section key={idx} className="space-y-4">
-          <h2 className="font-heading text-2xl font-bold text-neutral-900">{block.heading}</h2>
-          {(block.paragraphs || []).map((p) => (
-            <p key={p} className="text-neutral-700 text-base leading-relaxed">
-              <RichText text={p} onNavigate={onNavigate} />
-            </p>
-          ))}
-          {block.bullets && (
-            <ul className="space-y-3">
-              {block.bullets.map((b) => (
-                <li key={b} className="flex items-start gap-3 text-neutral-700 text-base leading-relaxed">
-                  <Check className="w-5 h-5 text-[#C83228] shrink-0 mt-0.5" />
-                  <span>
-                    <RichText text={b} onNavigate={onNavigate} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {block.table && (
-            <table className="w-full text-left text-sm sm:text-base border-y border-neutral-200">
-              <thead className="hidden sm:table-header-group">
-                <tr className="border-b border-neutral-200">
-                  {block.table.head.map((h) => (
-                    <th key={h} scope="col" className="py-3 pr-4 font-heading font-semibold text-sm text-neutral-900">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-200">
-                {block.table.rows.map((row) => (
-                  <tr key={row[0]} className="block sm:table-row py-3 sm:py-0">
-                    {row.map((cell, c) => (
-                      <td
-                        key={c}
-                        className={`block sm:table-cell align-top py-0.5 sm:py-3 pr-4 leading-relaxed ${
-                          c === 0 ? 'font-medium text-neutral-900' : 'text-neutral-700'
-                        }`}
-                      >
-                        {c > 0 && (
-                          <span className="sm:hidden text-neutral-500">{block.table.head[c]}: </span>
-                        )}
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </section>
+        <React.Fragment key={i}>{part}</React.Fragment>
       )
-    )}
-  </div>
+    );
+
+const ArticleParagraphs = ({ items }) =>
+  (items || []).map((t) => (
+    <p key={t} className="text-neutral-700 text-base leading-relaxed">
+      {renderRich(t)}
+    </p>
+  ));
+
+const ArticleList = ({ items }) =>
+  items && items.length ? (
+    <ul className="space-y-2.5">
+      {items.map((t) => (
+        <li key={t} className="flex items-start gap-3 text-neutral-700 text-base leading-relaxed">
+          <Check className="w-5 h-5 text-[#C83228] shrink-0 mt-0.5" />
+          <span>{renderRich(t)}</span>
+        </li>
+      ))}
+    </ul>
+  ) : null;
+
+// Hizmet sayfası sonu: SEO ve GEO odaklı makale (H2 ve H3 hiyerarşisi)
+const ServiceArticle = ({ article }) => (
+  <article className="space-y-8 pt-8 border-t border-neutral-200">
+    {article.sections.map((section) => (
+      <section key={section.h2} className="space-y-4">
+        <h2 className="font-heading text-2xl font-bold text-neutral-900">{section.h2}</h2>
+        <ArticleParagraphs items={section.body} />
+        <ArticleList items={section.list} />
+        {(section.subs || []).map((sub) => (
+          <div key={sub.h3} className="space-y-2.5 pl-0">
+            <h3 className="font-heading text-lg font-semibold text-neutral-900">{sub.h3}</h3>
+            <ArticleParagraphs items={sub.body} />
+          </div>
+        ))}
+        <ArticleParagraphs items={section.body2} />
+      </section>
+    ))}
+  </article>
 );
 
-// Kenar çubuğunda birbiriyle ilgili işler öne gelsin diye. Listede olmayan sayfa ilk üç hizmeti gösterir.
-const RELATED_SLUGS = {
-  'dusakabin-montaji-tamiri': [
-    'seramik-fayans-onarim-doseme',
-    'batarya-degisimi',
-    'kamerali-kacak-su-tespiti'
-  ],
-  'seramik-fayans-onarim-doseme': [
-    'dusakabin-montaji-tamiri',
-    'kamerali-kacak-su-tespiti',
-    'petek-temizligi'
-  ],
-  'batarya-degisimi': ['dusakabin-montaji-tamiri', 'kamerali-kacak-su-tespiti', 'petek-temizligi'],
-  'klozet-degisimi-montaji': [
-    'dusakabin-montaji-tamiri',
-    'kamerali-kacak-su-tespiti',
-    'petek-temizligi'
-  ]
+// 20 soruluk SSS bölümü: soru başlıkları H3
+const ServiceFaqSection = ({ title, faqs }) => {
+  const [openIdx, setOpenIdx] = useState(0);
+  return (
+    <section className="space-y-4 pt-8 border-t border-neutral-200">
+      <h2 className="font-heading text-2xl font-bold text-neutral-900">
+        {title} Hakkında Sıkça Sorulan Sorular
+      </h2>
+      <div className="divide-y divide-neutral-200 border-y border-neutral-200">
+        {faqs.map((item, idx) => {
+          const isOpen = openIdx === idx;
+          return (
+            <div key={item.q} className="py-5">
+              <h3 className="font-heading font-semibold text-neutral-900 text-base sm:text-lg">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                  className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                >
+                  <span className="group-hover:text-[#C83228] transition-colors">{item.q}</span>
+                  <ChevronDown
+                    className={`w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-300 ${
+                      isOpen ? 'rotate-180 text-[#C83228]' : ''
+                    }`}
+                  />
+                </button>
+              </h3>
+              <div
+                className={`grid transition-all duration-300 ease-out ${
+                  isOpen ? 'grid-rows-[1fr] opacity-100 mt-3' : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed pr-8">
+                    {item.a}
+                  </p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
 };
 
 const ServiceDetailPage = ({ slug, onNavigate }) => {
@@ -1650,14 +1617,11 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
   );
 
   const related = useMemo(
-    () => {
-      const picked = (RELATED_SLUGS[service.slug] || [])
-        .map((relSlug) => SERVICES.find((s) => s.slug === relSlug))
-        .filter(Boolean);
-      return picked.length ? picked : SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
-    },
+    () => SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3),
     [service.slug]
   );
+
+  const article = SERVICE_ARTICLES[service.slug];
 
   return (
     <div className="bg-white min-h-screen">
@@ -1743,10 +1707,6 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
               </p>
             </section>
 
-            {service.article && service.article.length > 0 && (
-              <ServiceArticle service={service} onNavigate={onNavigate} />
-            )}
-
             {/* Bu İşle İlgili Sorular */}
             <section className="space-y-4 pt-4 border-t border-neutral-200">
               <h2 className="font-heading text-2xl font-bold text-neutral-900">
@@ -1754,6 +1714,11 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
               </h2>
               <FaqAccordion items={service.faqs} />
             </section>
+
+            {article && <ServiceArticle key={`a-${service.slug}`} article={article} />}
+            {article && (
+              <ServiceFaqSection key={`f-${service.slug}`} title={service.title} faqs={article.faqs} />
+            )}
           </div>
 
           {/* Sağ Sabit İletişim Kartı */}
@@ -1830,6 +1795,11 @@ const ServiceDetailPage = ({ slug, onNavigate }) => {
               </div>
             </div>
           </aside>
+        </div>
+
+        {/* Anasayfadaki slider altı hızlı iletişim butonları */}
+        <div className="mt-14">
+          <QuickCtaBar />
         </div>
       </div>
     </div>
@@ -1945,8 +1915,8 @@ const AboutPage = ({ onNavigate }) => (
           </h1>
           <p className="text-neutral-600 text-base leading-relaxed">
             Resa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına su kaçağı tespiti,
-            petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, duşakabin, kombi ve
-            petek montajı gibi tüm tesisat işleri için mobil servis araçlarımızla hizmet veriyoruz.
+            petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, kombi ve petek
+            montajı gibi tüm tesisat işleri için mobil servis araçlarımızla hizmet veriyoruz.
           </p>
           <p className="text-neutral-600 text-base leading-relaxed">
             Boru tamiri bittikten sonra kırılan fayansları da kendimiz kapatıyoruz; böylece ev
@@ -2677,11 +2647,14 @@ export default function App({ initialPath }) {
     normalizePath(initialPath || (typeof window !== 'undefined' ? window.location.pathname : '/'))
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesMenuOpen, setServicesMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   const navigate = (rawPath) => {
     const path = normalizePath(rawPath);
     setCurrentPath(path);
     setMobileMenuOpen(false);
+    setServicesMenuOpen(false);
     if (typeof window !== 'undefined') {
       const url = hrefFor(path);
       if (window.location.pathname !== url) {
@@ -2796,6 +2769,74 @@ export default function App({ initialPath }) {
                   ? currentPath === '/'
                   : currentPath.startsWith(link.path) ||
                     (link.path === '/hizmetler' && currentPath.startsWith('/hizmet/'));
+              const linkClass = `text-sm font-medium transition-colors cursor-pointer py-1 ${
+                isActive ? 'text-[#C83228]' : 'text-neutral-600 hover:text-neutral-950'
+              }`;
+
+              if (link.path === '/hizmetler') {
+                return (
+                  <div
+                    key={link.path}
+                    className="relative"
+                    onMouseEnter={() => setServicesMenuOpen(true)}
+                    onMouseLeave={() => setServicesMenuOpen(false)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) setServicesMenuOpen(false);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setServicesMenuOpen(false);
+                    }}
+                  >
+                    <a
+                      href={hrefFor(link.path)}
+                      aria-haspopup="true"
+                      aria-expanded={servicesMenuOpen}
+                      onFocus={() => setServicesMenuOpen(true)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(link.path);
+                      }}
+                      className={`${linkClass} inline-flex items-center gap-1`}
+                    >
+                      {link.label}
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          servicesMenuOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </a>
+                    {servicesMenuOpen && (
+                      <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50">
+                        <ul className="w-72 bg-white rounded-2xl border border-neutral-200 shadow-xl p-2">
+                          {SERVICES.map((service) => {
+                            const itemPath = `/hizmet/${service.slug}`;
+                            const itemActive = currentPath === itemPath;
+                            return (
+                              <li key={service.slug}>
+                                <a
+                                  href={hrefFor(itemPath)}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    navigate(itemPath);
+                                  }}
+                                  className={`block px-3.5 py-2.5 rounded-xl text-sm transition-colors ${
+                                    itemActive
+                                      ? 'bg-neutral-100 text-[#C83228] font-semibold'
+                                      : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950'
+                                  }`}
+                                >
+                                  {service.title}
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <a
                   key={link.path}
@@ -2804,9 +2845,7 @@ export default function App({ initialPath }) {
                     e.preventDefault();
                     navigate(link.path);
                   }}
-                  className={`text-sm font-medium transition-colors cursor-pointer py-1 ${
-                    isActive ? 'text-[#C83228]' : 'text-neutral-600 hover:text-neutral-950'
-                  }`}
+                  className={linkClass}
                 >
                   {link.label}
                 </a>
@@ -2839,23 +2878,85 @@ export default function App({ initialPath }) {
         {/* Mobil Açılır Menü */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white border-t border-neutral-200 px-4 py-4 space-y-1 shadow-lg">
-            {navLinks.map((link) => (
-              <a
-                key={link.path}
-                href={hrefFor(link.path)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(link.path);
-                }}
-                className={`block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                  currentPath === link.path
-                    ? 'bg-neutral-100 text-[#C83228]'
-                    : 'text-neutral-700'
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              if (link.path === '/hizmetler') {
+                return (
+                  <div key={link.path}>
+                    <div className="flex items-center">
+                      <a
+                        href={hrefFor(link.path)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(link.path);
+                        }}
+                        className={`flex-1 text-left px-3.5 py-2.5 rounded-xl text-sm font-medium ${
+                          currentPath === link.path
+                            ? 'bg-neutral-100 text-[#C83228]'
+                            : 'text-neutral-700'
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                      <button
+                        type="button"
+                        aria-label="Hizmetler alt menüsünü aç veya kapat"
+                        aria-expanded={mobileServicesOpen}
+                        onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                        className="p-2.5 rounded-xl text-neutral-700 hover:bg-neutral-100"
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            mobileServicesOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    {mobileServicesOpen && (
+                      <ul className="ml-3.5 pl-3 border-l border-neutral-200 mt-1 mb-1 space-y-0.5">
+                        {SERVICES.map((service) => {
+                          const itemPath = `/hizmet/${service.slug}`;
+                          return (
+                            <li key={service.slug}>
+                              <a
+                                href={hrefFor(itemPath)}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  navigate(itemPath);
+                                }}
+                                className={`block px-3 py-2 rounded-lg text-sm ${
+                                  currentPath === itemPath
+                                    ? 'bg-neutral-100 text-[#C83228] font-semibold'
+                                    : 'text-neutral-600'
+                                }`}
+                              >
+                                {service.title}
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                );
+              }
+              return (
+                <a
+                  key={link.path}
+                  href={hrefFor(link.path)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(link.path);
+                  }}
+                  className={`block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium ${
+                    currentPath === link.path
+                      ? 'bg-neutral-100 text-[#C83228]'
+                      : 'text-neutral-700'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
         )}
       </header>
@@ -2866,7 +2967,7 @@ export default function App({ initialPath }) {
       {/* SADE FOOTER */}
       <footer className="bg-white border-t border-neutral-200 text-neutral-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-neutral-200 items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_1.2fr] gap-10 pb-10 border-b border-neutral-200 items-start">
             <div className="space-y-4">
               <ReSaLogo className="h-12" />
               <p className="text-sm leading-relaxed max-w-sm">
@@ -2875,7 +2976,7 @@ export default function App({ initialPath }) {
               </p>
             </div>
 
-            <div className="md:w-[7.5rem] md:mx-auto">
+            <div>
               <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">Sayfalar</h3>
               <ul className="space-y-2.5 text-sm">
                 {navLinks.map((link) => (
@@ -2895,7 +2996,30 @@ export default function App({ initialPath }) {
               </ul>
             </div>
 
-            <div className="space-y-2.5 text-sm md:justify-self-end md:max-w-xs">
+            <div>
+              <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">Popüler Sayfalar</h3>
+              <ul className="space-y-2.5 text-sm">
+                {SERVICES.map((service) => {
+                  const itemPath = `/hizmet/${service.slug}`;
+                  return (
+                    <li key={service.slug}>
+                      <a
+                        href={hrefFor(itemPath)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(itemPath);
+                        }}
+                        className="hover:text-neutral-950 transition-colors cursor-pointer"
+                      >
+                        {service.title}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="space-y-2.5 text-sm lg:justify-self-end lg:max-w-xs">
               <h3 className="font-heading font-semibold text-sm text-neutral-950 mb-4">İletişim</h3>
               <p className="leading-relaxed">{SITE_INFO.addressFull}</p>
               <p>

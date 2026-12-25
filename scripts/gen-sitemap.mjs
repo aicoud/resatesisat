@@ -30,3 +30,20 @@ ${paths
 fs.writeFileSync(new URL('../public/sitemap-index.xml', import.meta.url), xml);
 fs.writeFileSync(new URL('../public/sitemap.xml', import.meta.url), xml);
 console.log('sitemap.xml yazildi:', paths.length, 'adres');
+
+// Blog yazilari icin ayri site haritasi (Search Console'a ayrica gonderilebilir)
+const blogPaths = ['/blog', ...snapshot.blogPosts.map((p) => `/blog/${p.slug}`)];
+const blogXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${blogPaths
+  .map(
+    (p) =>
+      `  <url><loc>${SITE_URL}${p}</loc><lastmod>${today}</lastmod><changefreq>${
+        p === '/blog' ? 'weekly' : 'monthly'
+      }</changefreq><priority>${p === '/blog' ? '0.8' : '0.7'}</priority></url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+fs.writeFileSync(new URL('../public/sitemap-blog.xml', import.meta.url), blogXml);
+console.log('sitemap-blog.xml yazildi:', blogPaths.length, 'adres');
