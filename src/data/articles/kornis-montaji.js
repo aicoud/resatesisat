@@ -98,7 +98,7 @@ export default {
       "h2": "Delmeden önce duvarda ne olduğunu bilmek",
       "body": [
         "Pencere çevresi göründüğü kadar boş değildir. Kombi balkondaysa kalorifer hattı pencere kenarından çıkabilir. Aydınlatma kablosu tavanda, klima bakır borusu duvarın üst köşesinde bulunabilir. Boruya ya da kabloya gelen tek bir delik, yarım saatlik işi günlerce süren tamire çevirir.",
-        "Önce prizlerin, anahtarların ve petek vanalarının hizasına bakıyoruz. Şüpheli yerde dedektörle tarama yapıyoruz. Matkap ucunun ardından su gelirse ana vana hemen kapatılır, vida deliğe geri takılıp beklenir. Böyle bir durumda [su tesisatçısı](/hizmet/su-tesisatcisi) ekibimiz de aynı ekip olduğu için onarım gecikmez.",
+        "Önce prizlerin, anahtarların ve petek vanalarının hizasına bakıyoruz. Şüpheli yerde dedektörle tarama yapıyoruz. Matkap ucunun ardından su gelirse ana vana hemen kapatılır, vida deliğe geri takılıp beklenir. Korniş ve [su tesisatı](/hizmet/su-tesisatcisi) işini aynı ekip yaptığı için onarım gecikmez.",
         "Mutfakta bir kural daha var. Doğalgaz için açılmış havalandırma menfezinin önü korniş, perde ya da kutu ile kapatılmaz. Perde ocağa ve kombiye değmeyecek uzaklıkta durmalıdır."
       ]
     },
