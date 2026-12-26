@@ -466,6 +466,42 @@
         }
       ],
       "sortOrder": 12
+    },
+    {
+      "slug": "kornis-montaji",
+      "title": "Korniş Montajı",
+      "category": "montaj",
+      "categoryLabel": "Montaj",
+      "duration": "30 - 60 dk",
+      "tag": "Ölçü, montaj, tamir",
+      "image": "https://static.wixstatic.com/media/e82176_6ac5fd7aa5104be6818f8a862064d7c2~mv2.jpg",
+      "shortDesc": "Tavana ve duvara korniş montajı, rustik ve çift kanallı modeller, sarkan kornişin onarımı. İstanbul Avrupa Yakası’nda ölçü alıp takıyoruz.",
+      "whenToCall": [
+        "Yeni eve taşındınız ve pencerelerin hiçbirinde korniş yoksa",
+        "Korniş bir ucundan sarkıyor ya da vidalarıyla birlikte tavandan ayrılıyorsa",
+        "Alçıpan tavana ağır fon perde asmak istiyorsanız",
+        "Tek kanallı kornişi tül ve fon için iki kanallı modelle değiştirecekseniz",
+        "Aldığınız rustik ya da stor perde kutusunda duruyorsa"
+      ],
+      "steps": [
+        "Pencereyi, tavan yüksekliğini ve peteğin çıkıntısını ölçüp kornişin yerini sizinle birlikte belirliyoruz.",
+        "Eski korniş varsa söküyor, bollaşmış delikleri dolguyla kapatıyoruz.",
+        "Lazerle hizayı çiziyor, delinecek yerlerde boru ve kablo taraması yapıyoruz.",
+        "Tavanın malzemesine uygun dübeli takıp rayı ya da ayakları sabitliyoruz.",
+        "Makara ve stoperleri yerleştirip perdeyi birkaç kez açıp kapatarak deniyoruz, sonra tozu temizliyoruz."
+      ],
+      "equipment": "Lazer terazi, kırıcı delici matkap, boru ve kablo dedektörü, beton ve alçıpan dübelleri, toz tutucu, yedek makara",
+      "faqs": [
+        {
+          "q": "Beton tavan çok sert, delinebilir mi?",
+          "a": "Evet. Ev tipi matkap zorlanır, kırıcı delici ve beton ucu ile delik temiz açılır. Demire rastlanırsa yer birkaç santim kaydırılır."
+        },
+        {
+          "q": "Perdeyi de siz asıyor musunuz?",
+          "a": "Perdeniz hazırsa kornişi taktıktan sonra asıp deniyoruz. Makara sayısı perdenin askısına yetmiyorsa eksik parçayı o sırada tamamlıyoruz."
+        }
+      ],
+      "sortOrder": 13
     }
   ],
   "areas": {

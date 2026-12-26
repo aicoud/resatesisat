@@ -109,7 +109,7 @@ Tarayıcı önbelleği yüzünden eski sürümü görebilirsin, adrese `?v=2` gi
 /blog/<slug>                      200
 /bolgeler /hakkimizda /iletisim   200
 /hizmetler.html                   301 -> /hizmetler
-/sitemap-index.xml                200, 24 adres
+/sitemap-index.xml                200, 25 adres
 ```
 
 ## Bilinmesi gereken Wix tuhaflıkları

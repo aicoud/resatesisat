@@ -10,6 +10,7 @@ import a8 from './articles/petek-temizligi.js';
 import a9 from './articles/seramik-fayans-onarim-doseme.js';
 import a10 from './articles/su-tesisatcisi.js';
 import a11 from './articles/dusakabin-montaji-tamiri.js';
+import a12 from './articles/kornis-montaji.js';
 
 // Hizmet sayfalarının sonuna eklenen makale ve SSS içerikleri (slug ile eşleşir).
 export const SERVICE_ARTICLES = {
@@ -25,4 +26,5 @@ export const SERVICE_ARTICLES = {
   'seramik-fayans-onarim-doseme': a9,
   'su-tesisatcisi': a10,
   'dusakabin-montaji-tamiri': a11,
+  'kornis-montaji': a12,
 };

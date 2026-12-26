@@ -606,7 +606,8 @@ const HomePage = ({ onNavigate }) => {
                   { id: 'su', label: 'Su & Kaçak' },
                   { id: 'isitma', label: 'Isıtma & Gaz' },
                   { id: 'vitrifiye', label: 'Vitrifiye & Tamir' },
-                  { id: 'seramik', label: 'Seramik' }
+                  { id: 'seramik', label: 'Seramik' },
+                  { id: 'montaj', label: 'Montaj' }
                 ].map((cat) => {
                   const active = activeCategory === cat.id;
                   return (
@@ -1456,7 +1457,8 @@ const ServicesPage = ({ onNavigate }) => {
               { id: 'su', label: 'Su & Kaçak' },
               { id: 'isitma', label: 'Isıtma & Gaz' },
               { id: 'vitrifiye', label: 'Vitrifiye & Tamir' },
-              { id: 'seramik', label: 'Seramik' }
+              { id: 'seramik', label: 'Seramik' },
+              { id: 'montaj', label: 'Montaj' }
             ].map((cat) => (
               <button
                 key={cat.id}
@@ -1620,6 +1622,7 @@ const ServiceFaqSection = ({ title, faqs }) => {
 
 // "Diğer Hizmetler" kutusunda ilgili işler öne gelsin. Listede olmayan sayfa ilk üç hizmeti gösterir.
 const RELATED_SLUGS = {
+  'kornis-montaji': ['petek-montaji', 'dusakabin-montaji-tamiri', 'seramik-fayans-onarim-doseme'],
   'dusakabin-montaji-tamiri': ['seramik-fayans-onarim-doseme', 'batarya-degisimi', 'kamerali-kacak-su-tespiti'],
   'seramik-fayans-onarim-doseme': ['dusakabin-montaji-tamiri', 'kamerali-kacak-su-tespiti', 'petek-temizligi'],
   'batarya-degisimi': ['dusakabin-montaji-tamiri', 'kamerali-kacak-su-tespiti', 'petek-temizligi'],
@@ -1936,8 +1939,8 @@ const AboutPage = ({ onNavigate }) => (
           </h1>
           <p className="text-neutral-600 text-base leading-relaxed">
             Resa Tesisat olarak İstanbul Avrupa Yakası’nın 25 ilçesinin tamamına su kaçağı tespiti,
-            petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, duşakabin, kombi ve
-            petek montajı gibi tüm tesisat işleri için mobil servis araçlarımızla hizmet veriyoruz.
+            petek temizliği, doğalgaz kaçağı onarımı, klozet ve batarya değişimi, duşakabin, korniş, kombi
+            ve petek montajı gibi işler için mobil servis araçlarımızla hizmet veriyoruz.
           </p>
           <p className="text-neutral-600 text-base leading-relaxed">
             Boru tamiri bittikten sonra kırılan fayansları da kendimiz kapatıyoruz; böylece ev
